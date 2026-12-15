@@ -226,5 +226,5 @@ These values are not secrets, and they are committed in `wrangler.jsonc`.
 | Production deployment | **Unverified** |
 
 ## Not done
-- No frontend page and no MiniMax workflow.
+- No frontend page and no LLM workflow.
 - Not deployed, and no secrets or Cloudflare settings changed. Auth0 tenant setup is an Owner action.

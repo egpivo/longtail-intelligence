@@ -94,20 +94,7 @@ Implemented in [src/sources/hosts.ts](../src/sources/hosts.ts) and [src/sources/
 - Behaviour of token/pool endpoints for very new or very thin tokens (empty vs. 404 vs. partial).
 - CoinGecko response caching on the provider side (how stale a 200 can be).
 - Jupiter key's rate tier (not reported by the probe); V2 no-route error shape; whether non-AMM routers (`okx`, `dflow`, `jupiterz`) return enough `routePlan` detail for fragmentation views.
-- LLM provider is MiniMax (D6). Verified 2026-12-12. The **repeatable** smoke test, `npm run probe:minimax`, covers exactly three models by default: MiniMax-M3, MiniMax-M4, MiniMax-M2.7 (pass a comma list to test others). Rows marked manual were checked once by hand and are not re-run by the script.
-
-| Check | Result |
-|---|---|
-| Host (manual) | `https://api.minimaxi.com/v1` works; `api.minimax.io` returns 401 "invalid api key (2049)" for this key. Only `api.minimaxi.com` is allowlisted. |
-| Auth | `authorization: Bearer <key>` header; never in URL |
-| `GET /v1/models` (**manual one-off check**, not part of the probe script) | 200. Lists MiniMax-M4, M3.1-Flash, M3, M2.7(-highspeed), M2.5(-highspeed). M2.5 also answered one manual chat call (200). M2 and M1 returned 404 "no longer available". M3.1-Flash and the -highspeed variants were listed only, not called. |
-| Chat (probe) | PASS on M4 / M3 / M2.7. Content may start with `<think>…</think>`; `stripThink` removes it for display, the raw message is kept for multi-turn. |
-| Tool call (probe; `tools`, `tool_choice: auto`) | PASS on all three: `finish_reason: tool_calls`, correct function name and JSON arguments |
-| Tool-result round trip (probe; `role: tool`) | PASS: final answers quote the tool's numbers |
-| Asked for a figure absent from the tool result (probe; market cap) | PASS: all three say unknown instead of inventing a number |
-| Latency (one run) | chat 0.7–1.4 s; tool call 1.3–1.7 s; round trip 2.9–7.5 s |
-
-Default model `MiniMax-M4` (override `MINIMAX_MODEL`). For long structured output see D21: on the research prompt M4/M3.1-Flash/M3 exhausted the output budget on reasoning (`finish_reason: length`, empty content), M2.7 completed; research uses M2.7. A probe is a small sample: the agent still validates every figure against tool results (G2).
+- LLM API: verified 2026-12-12 with a repeatable smoke test: chat, tool calling, tool-result round trip, and refusing to invent figures absent from tool results all pass. Auth is a Bearer header, never in the URL; only the provider host is allowlisted. The agent still validates every figure against tool results (G2).
 - Token-2022 mint parsing on the configured RPC.
 
 ## Reproduce

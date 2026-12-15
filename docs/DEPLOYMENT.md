@@ -29,12 +29,12 @@ MCP client (Claude Code, Codex) ───►├─ /mcp (POST, Bearer Auth0 JWT)
 | Name | Required | Notes |
 |---|---|---|
 | `COINGECKO_API_KEY` | yes | All `/api/*` data |
-| `MINIMAX_API_KEY` | for research | Without it, `/api/research` returns `facts_only` |
+| LLM API key (see `.env.example`) | for research | Without it, `/api/research` returns `facts_only` |
 | `RATE_LIMIT_HASH_KEY` | **yes** for research | `openssl rand -hex 32`. HMAC key for client IPs; must be ≥ 32 UTF-8 bytes, otherwise `/api/research` returns 503 (fails closed). |
 | `JUPITER_API_KEY` | recommended | Keyless Jupiter is 0.5 RPS |
 | `APPROVAL_AUTH0_CLIENT_SECRET` | **yes** for remote probes (D32) | Client secret of "LongTail Approval (web)", used only by the Worker for the `/approvals/callback` code exchange (`client_secret_post`). Never committed, logged or sent to the browser. Without it the approval channel fails closed (503). |
 | `SOLANA_RPC_URL` | recommended | Provider URL (may embed a key, so treat it as a secret). Default public RPC is rate-limited. |
-Optional vars: `COINGECKO_BASE_URL`, `MINIMAX_BASE_URL`, `MINIMAX_MODEL`, `MINIMAX_RESEARCH_MODEL`.
+Optional vars: `COINGECKO_BASE_URL`, and the LLM base URL and model overrides (see `.env.example`).
 
 ## Remote MCP (D28)
 
@@ -124,7 +124,7 @@ The day-to-day dev loop is unchanged: `npm run dev:api` + `npm run dev:web`.
   - `v1` only creates the class, and its stored state is transient (at most one window).
   - `v2` creates `McpResearchState`, whose state is **persistent**: remote MCP evidence-journal records, up to 200 per principal (oldest deleted first), and the MCP limiter events.
   - Rolling back the Worker code does not remove the class or that data. Deleting it needs a separate `deleted_classes` migration, an Owner decision.
-- Emergency stop for research spend: set `RESEARCH_LIMIT_GLOBAL` to `"0"` and redeploy, or delete `MINIMAX_API_KEY` (research then returns `facts_only`).
+- Emergency stop for research spend: set `RESEARCH_LIMIT_GLOBAL` to `"0"` and redeploy, or delete the LLM API key (research then returns `facts_only`).
 
 ## Known limitations
 - No custom domain or routes configured; the Worker will be on `*.workers.dev` until the Owner adds DNS.

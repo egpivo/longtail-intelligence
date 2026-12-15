@@ -48,7 +48,7 @@ Recorded live snapshot (`docs/evidence/token_NV2RYH95_…json`): 5/5 rungs quote
 Proposed fixed plan for a **separate, explicitly requested** execution scope (not implemented as an endpoint):
 ```
 market discovery (mint input; no radar) → Token Detail (full) → quote audit (A) → market surface (B)
-→ facts (liquidity + execution) → MiniMax interpretation (≤ 2 attempts) → validation → report
+→ facts (liquidity + execution) → LLM interpretation (≤ 2 attempts) → validation → report
 ```
 Request budget per run, from existing code paths:
 
@@ -57,7 +57,7 @@ Request budget per run, from existing code paths:
 | CoinGecko | 3–5 | token, info, pools ×1–3 pages |
 | Solana RPC | 1 | mint account |
 | Jupiter V2 `/order` | ≤ 5 | `DEFAULT_RUNGS_USD`, quote only (no `taker`) |
-| MiniMax | ≤ 2 | `MAX_LLM_ATTEMPTS` |
+| LLM | ≤ 2 | `MAX_LLM_ATTEMPTS` |
 
 Owner decisions before wiring:
 1. Endpoint shape (e.g. `GET /api/research?scope=execution&mint=`).

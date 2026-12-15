@@ -5,7 +5,7 @@ TypeScript-first, single repository.
 ## Runtime (D7, accepted)
 - **Production:** Cloudflare Workers. A Vite + React SPA is served as static assets; `/api/*` routes run in the Worker.
 - **Local development:** Node.js 22 for scripts only (`npm run probe:apis`, tests). Node isn't a production runtime.
-- **Secrets:** Worker secrets (`wrangler secret put COINGECKO_API_KEY`, `JUPITER_API_KEY`, `MINIMAX_API_KEY`); `.env` locally. Never `VITE_`-prefixed, so never in the browser bundle. CI holds no secrets.
+- **Secrets:** Worker secrets (`wrangler secret put COINGECKO_API_KEY`, `JUPITER_API_KEY`, the LLM API key); `.env` locally. Never `VITE_`-prefixed, so never in the browser bundle. CI holds no secrets.
 - **Portability:** the transport uses only Web-standard APIs (`fetch`, `crypto.subtle`, `URL`, `AbortSignal`), which run unchanged on Workers and Node.
 
 ```
@@ -18,7 +18,7 @@ TypeScript-first, single repository.
 │  B. liquidity/   concentration(), turnover(); poolMetrics.ts shared by radar + token    │
 │  C. quotes/      exit ladder over Jupiter V2 /order (no taker); screening_only fallback │
 │  D. solana/      read-only RPC mint facts                                               │
-│  E. agent/       research agent (G2.2): select → facts → MiniMax → validated report     │
+│  E. agent/       research agent (G2.2): select → facts → LLM → validated report         │
 │  evidence/       Evidence<T>, Provenance, Claim, Unresolved                             │
 │  resolve/        mint passthrough; symbol → candidates (never auto-selected)            │
 │  api/token.ts    GET /api/token/:mint → TokenReport; worker.ts routes (G1)              │
@@ -51,7 +51,7 @@ TypeScript-first, single repository.
                                 ▼
  facts.ts    fact sheet F1…Fn: identity, liquidity, activity, coverage; values + pre-formatted displays; null → "unavailable"
                                 ▼
- research.ts one MiniMax call (M2.7 default, 8000 tokens, 90 s), JSON only; ≤2 attempts with validator feedback (D20, D21)
+ research.ts one LLM call (8000 tokens, 90 s), JSON only; ≤2 attempts with validator feedback (D20, D21)
                                 ▼
  report.ts   validate: schema, fact ids exist; every numeric EXPRESSION (sign, currency, number, %, magnitude,
              unit) equals one in the DISPLAY of a cited TRUSTED fact (labels and untrusted facts such as token
@@ -76,7 +76,7 @@ TypeScript-first, single repository.
 Deterministic tools over Token Detail output, with no requests: `src/agent/tools/quoteAudit.ts` (Tool A, quote quality), `marketSurface.ts` (Tool B, market-formation stages), and `executionFacts.ts` (facts for the existing validator). They are not wired to an endpoint; see [RESEARCH_TOOLS.md](RESEARCH_TOOLS.md).
 
 ## LLM provider (D6)
-MiniMax, called server-side from the Worker. The agent depends on a provider-neutral interface (chat messages + tool definitions + tool-call results), not on a vendor SDK. The MiniMax host `api.minimaxi.com` is in the credential allowlist (verified 2026-12-12, see API_CAPABILITIES); client: `src/agent/llm.ts`. The LLM never computes numbers: every figure in a report comes from a deterministic tool result.
+An LLM API, called server-side from the Worker. The agent depends on a provider-neutral interface (chat messages + tool definitions + tool-call results), not on a vendor SDK. The provider host is in the credential allowlist (verified 2026-12-12, see API_CAPABILITIES); client: `src/agent/llm.ts`. The LLM never computes numbers: every figure in a report comes from a deterministic tool result.
 
 ## Safety boundaries
 - No signing, no transaction submission, no wallet in MVP.
