@@ -7,7 +7,7 @@ Every number carries its source, timestamp and evidence level. What it cannot ev
 Built for the Superteam × CoinGecko AI Agents track.
 
 - **Live app:** https://longtail-exit-radar.proofmeter.workers.dev
-- **Demo video:** _link to be added_
+- **Demo video:** https://www.youtube.com/watch?v=8KPllKr8Cbk
 - **Screenshots:** [docs/screenshots/](docs/screenshots/)
 
 ## Architecture
