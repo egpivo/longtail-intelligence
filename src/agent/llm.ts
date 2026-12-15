@@ -36,8 +36,8 @@ export interface LlmClient {
   chat(args: { messages: ChatMessage[]; tools?: ToolDef[]; toolChoice?: "auto" | "none" | "required"; maxTokens?: number }): Promise<ChatResult>;
 }
 
-export const MINIMAX_DEFAULT_BASE = "https://api.minimaxi.com/v1";
-export const MINIMAX_DEFAULT_MODEL = "MiniMax-M4";
+export const LLM_DEFAULT_BASE = "https://api.minimaxi.com/v1";
+export const LLM_DEFAULT_MODEL = "MiniMax-M4";
 
 export function stripThink(text: string | null | undefined): string | null {
   if (text == null) return null;
@@ -59,10 +59,10 @@ export class MiniMaxClient implements LlmClient {
   readonly #timeoutMs: number;
 
   constructor(opts: { apiKey: string; baseUrl?: string | undefined; model?: string | undefined; fetchImpl?: FetchLike; timeoutMs?: number }) {
-    if (!opts.apiKey) throw new Error("MINIMAX_API_KEY is not configured");
+    if (!opts.apiKey) throw new Error("LLM_API_KEY is not configured");
     this.#key = opts.apiKey;
-    this.#base = resolveBaseUrl("minimax", opts.baseUrl, MINIMAX_DEFAULT_BASE);
-    this.model = opts.model || MINIMAX_DEFAULT_MODEL;
+    this.#base = resolveBaseUrl("minimax", opts.baseUrl, LLM_DEFAULT_BASE);
+    this.model = opts.model || LLM_DEFAULT_MODEL;
     this.#fetch = opts.fetchImpl;
     this.#timeoutMs = opts.timeoutMs ?? 90_000;
   }

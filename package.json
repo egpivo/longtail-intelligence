@@ -12,7 +12,7 @@
     "test": "vitest run",
     "probe:apis": "node --env-file-if-exists=.env --experimental-strip-types scripts/probe-apis.ts",
     "token": "node --env-file-if-exists=.env --experimental-strip-types scripts/token-report.ts",
-    "probe:minimax": "node --env-file-if-exists=.env --experimental-strip-types scripts/probe-minimax.ts",
+    "probe:llm": "node --env-file-if-exists=.env --experimental-strip-types scripts/probe-llm.ts",
     "radar": "node --env-file-if-exists=.env --experimental-strip-types scripts/radar-report.ts",
     "research": "node --env-file-if-exists=.env --experimental-strip-types scripts/research-report.ts",
     "dev:api": "node --env-file-if-exists=.env --experimental-strip-types scripts/dev-api.ts",

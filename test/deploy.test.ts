@@ -151,7 +151,7 @@ describe("secret isolation from the frontend", () => {
   });
   it.runIf(existsSync("dist"))("built bundle contains no secret names, provider hosts or server modules", () => {
     const text = files("dist").filter((f) => /\.(js|html|css)$/.test(f)).map((f) => readFileSync(f, "utf8")).join("\n");
-    expect(text).not.toMatch(/COINGECKO_API_KEY|MINIMAX_API_KEY|JUPITER_API_KEY|RATE_LIMIT_HASH_KEY|x-cg-pro-api-key/);
+    expect(text).not.toMatch(/COINGECKO_API_KEY|LLM_API_KEY|JUPITER_API_KEY|RATE_LIMIT_HASH_KEY|x-cg-pro-api-key/);
     expect(text).not.toMatch(/pro-api\.coingecko\.com|api\.minimax|api\.jup\.ag|mainnet-beta\.solana/);
   });
 });

@@ -21,7 +21,7 @@ export const LLM_MAX_TOKENS = 8000;
 /**
  * Default research model. Measured 2026-12-12 on this prompt with a 4000-token budget:
  * MiniMax-M2.7 finished (stop, ~2.6k tokens, ~24 s); M4 and M3.1-Flash returned no content
- * (length); M3 needed > 8000 tokens. Override with MINIMAX_RESEARCH_MODEL.
+ * (length); M3 needed > 8000 tokens. Override with LLM_RESEARCH_MODEL.
  */
 export const DEFAULT_RESEARCH_MODEL = "MiniMax-M2.7";
 
@@ -225,7 +225,7 @@ export async function runResearch(input: SelectionInput, deps: ResearchDeps): Pr
   const issues: string[] = [];
   let interpretation: ResearchReport["interpretation"] = null;
   if (!deps.llm) {
-    issues.push("LLM not configured (MINIMAX_API_KEY missing); facts only.");
+    issues.push("LLM not configured (LLM_API_KEY missing); facts only.");
   } else {
     const messages = buildMessages(facts, selection);
     for (let attempt = 1; attempt <= MAX_LLM_ATTEMPTS && !interpretation; attempt++) {

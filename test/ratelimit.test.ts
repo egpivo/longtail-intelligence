@@ -191,7 +191,7 @@ describe("/api/research via the Worker router", () => {
     const upstream = vi.fn(async () => new Response("{}", { status: 599 }));
     vi.stubGlobal("fetch", upstream);
     const ns = new MemoryDoNamespace(clock().now);
-    const e = env(ns, { RESEARCH_LIMIT_PER_CLIENT: "1", MINIMAX_API_KEY: "mm" });
+    const e = env(ns, { RESEARCH_LIMIT_PER_CLIENT: "1", LLM_API_KEY: "mm" });
     await handle(req("198.51.100.1"), e); // allowed: reaches (stubbed) upstream
     const before = upstream.mock.calls.length;
     expect(before).toBeGreaterThan(0);
@@ -207,7 +207,7 @@ describe("/api/research via the Worker router", () => {
     const upstream = vi.fn(async () => new Response("{}"));
     vi.stubGlobal("fetch", upstream);
     const throwing: DoNamespace = { idFromName: (n) => n, get: () => ({ fetch: async () => { throw new Error("DO down"); } }) };
-    for (const e of [{ COINGECKO_API_KEY: "k", MINIMAX_API_KEY: "mm" }, env(new MemoryDoNamespace(), { RATE_LIMIT_HASH_KEY: "short" }), env(throwing)] as Env[]) {
+    for (const e of [{ COINGECKO_API_KEY: "k", LLM_API_KEY: "mm" }, env(new MemoryDoNamespace(), { RATE_LIMIT_HASH_KEY: "short" }), env(throwing)] as Env[]) {
       const res = await handle(req("198.51.100.1"), e);
       expect(res.status).toBe(503);
       expect(await res.text()).not.toContain(HASH_KEY);

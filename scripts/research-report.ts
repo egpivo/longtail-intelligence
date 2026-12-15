@@ -13,10 +13,10 @@ for (let i = 0; i < argv.length; i += 2) q.set(argv[i]!.replace(/^--/, ""), argv
 const d = makeDeps({
   COINGECKO_API_KEY: process.env.COINGECKO_API_KEY ?? "",
   COINGECKO_BASE_URL: process.env.COINGECKO_BASE_URL,
-  MINIMAX_API_KEY: process.env.MINIMAX_API_KEY,
-  MINIMAX_BASE_URL: process.env.MINIMAX_BASE_URL,
-  MINIMAX_MODEL: process.env.MINIMAX_MODEL,
-  MINIMAX_RESEARCH_MODEL: process.env.MINIMAX_RESEARCH_MODEL,
+  LLM_API_KEY: process.env.LLM_API_KEY,
+  LLM_BASE_URL: process.env.LLM_BASE_URL,
+  LLM_MODEL: process.env.LLM_MODEL,
+  LLM_RESEARCH_MODEL: process.env.LLM_RESEARCH_MODEL,
 } as any);
 const mint = q.get("mint");
 q.delete("mint");

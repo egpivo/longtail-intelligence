@@ -1,11 +1,11 @@
 /**
  * MiniMax capability probe (G2 gate). Never prints the key.
- * Usage: npm run probe:minimax [-- MiniMax-M3,MiniMax-M4]
+ * Usage: npm run probe:llm [-- MiniMax-M3,MiniMax-M4]
  */
 import { MiniMaxClient, type ChatMessage, type ToolDef } from "../src/agent/llm.ts";
 
-const key = process.env.MINIMAX_API_KEY ?? "";
-if (!key) { console.log("MINIMAX_API_KEY: absent"); process.exit(1); }
+const key = process.env.LLM_API_KEY ?? "";
+if (!key) { console.log("LLM_API_KEY: absent"); process.exit(1); }
 const models = (process.argv[2] ?? "MiniMax-M3,MiniMax-M4,MiniMax-M2.7").split(",");
 
 const tools: ToolDef[] = [{

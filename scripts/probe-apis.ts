@@ -96,6 +96,6 @@ await probe("Solana RPC getAccountInfo (POST)", "solana_rpc", {
 });
 
 // --- Research agent provider ----------------------------------------------
-add(process.env.MINIMAX_API_KEY?.trim() ? "PASS" : "UNKNOWN", "MINIMAX_API_KEY configured", undefined, "presence only; not called");
+add(process.env.LLM_API_KEY?.trim() ? "PASS" : "UNKNOWN", "LLM_API_KEY configured", undefined, "presence only; not called");
 
 for (const r of rows) console.log(`${r.status.padEnd(8)} ${r.name.padEnd(42)} ${r.http ?? ""} ${r.note ?? ""}`);

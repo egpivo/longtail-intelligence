@@ -24,11 +24,11 @@ export interface Env extends LimiterEnv, McpHttpEnv, ApprovalWebEnv {
   COINGECKO_BASE_URL?: string;
   JUPITER_API_KEY?: string;
   SOLANA_RPC_URL?: string;
-  MINIMAX_API_KEY?: string;
-  MINIMAX_BASE_URL?: string;
-  MINIMAX_MODEL?: string;
+  LLM_API_KEY?: string;
+  LLM_BASE_URL?: string;
+  LLM_MODEL?: string;
   /** Model for /api/research (default DEFAULT_RESEARCH_MODEL). */
-  MINIMAX_RESEARCH_MODEL?: string;
+  LLM_RESEARCH_MODEL?: string;
 }
 
 /** Research LLM call timeout (per attempt). */
@@ -65,11 +65,11 @@ export function makeDeps(env: Env) {
     cg: new CoinGeckoClient({ apiKey: env.COINGECKO_API_KEY, baseUrl: env.COINGECKO_BASE_URL }),
     rpc: new SolanaRpc({ url: env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com" }),
     jupiter: new JupiterClient({ apiKey: env.JUPITER_API_KEY }),
-    llm: env.MINIMAX_API_KEY
-      ? new MiniMaxClient({ apiKey: env.MINIMAX_API_KEY, baseUrl: env.MINIMAX_BASE_URL, model: env.MINIMAX_MODEL, timeoutMs: LLM_TIMEOUT_MS })
+    llm: env.LLM_API_KEY
+      ? new MiniMaxClient({ apiKey: env.LLM_API_KEY, baseUrl: env.LLM_BASE_URL, model: env.LLM_MODEL, timeoutMs: LLM_TIMEOUT_MS })
       : null,
-    researchLlm: env.MINIMAX_API_KEY
-      ? new MiniMaxClient({ apiKey: env.MINIMAX_API_KEY, baseUrl: env.MINIMAX_BASE_URL, model: env.MINIMAX_RESEARCH_MODEL || DEFAULT_RESEARCH_MODEL, timeoutMs: LLM_TIMEOUT_MS })
+    researchLlm: env.LLM_API_KEY
+      ? new MiniMaxClient({ apiKey: env.LLM_API_KEY, baseUrl: env.LLM_BASE_URL, model: env.LLM_RESEARCH_MODEL || DEFAULT_RESEARCH_MODEL, timeoutMs: LLM_TIMEOUT_MS })
       : null,
   };
 }
