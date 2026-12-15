@@ -162,9 +162,13 @@ describe("MCP run_router_loo", () => {
     const slowCg = { token: async () => { await new Promise((r) => setTimeout(r, 20)); return cgToken.token(); } };
     const { provider } = setup({ cg: slowCg });
     const [a, b] = await Promise.all([provider.call(PROBE, "run_router_loo", probeArgs), provider.call(PROBE, "run_router_loo", { ...probeArgs, seed: 7 })]);
-    expect(a.ok).toBe(true);
-    expect(b).toMatchObject({ ok: false, code: "limit" });
-    expect((b as { error: string }).error).toMatch(/already running/);
+    // Either call may take the per-principal slot first; exactly one must run and the other be rejected.
+    const ok = [a, b].filter((r) => r.ok);
+    const rejected = [a, b].filter((r) => !r.ok);
+    expect(ok).toHaveLength(1);
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0]).toMatchObject({ ok: false, code: "limit" });
+    expect((rejected[0] as { error: string }).error).toMatch(/already running/);
   });
 
   it("budget exhaustion: per-probe cap, per-principal window and global cap", async () => {
