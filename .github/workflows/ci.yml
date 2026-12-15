@@ -35,6 +35,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run registry:check   # capability manifests vs runtime schemas; generated index up to date
       - run: npm run skills:check   # generated Agent Skills packages match the canonical SKILL.md
+      - run: npm run app:check   # generated MCP Apps report UI (src/mcpApps/reportUi.generated.ts) matches web/mcp-app/
       - run: npm run build   # before tests, so the bundle secret-isolation test runs
       - run: npm test
       - run: npx wrangler deploy --dry-run --outdir /tmp/wrangler-dry-run

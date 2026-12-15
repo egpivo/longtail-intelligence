@@ -295,7 +295,7 @@
     "notes": "Idempotent per toolCallId: the server allocates a new toolCallId per call, so a retry without idempotencyKey opens a new request. Same idempotencyKey (per principal) + same tool and args = same request; a different call with that key = approval_mismatch. Max 5 active requests per principal."
   },
   "provenance": {
-    "source": "git:egpivo/longtail-exit-radar",
+    "source": "git:egpivo/longtail-intelligence",
     "path": "src/harness/gate.ts",
     "reviewedBy": "pending Owner review (D32, Shared Agent Harness V1)",
     "reviewedAt": "2026-12-15"

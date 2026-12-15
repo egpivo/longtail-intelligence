@@ -164,7 +164,7 @@
     "notes": "Reads the caller's journal only; accepts only run_router_loo runIds."
   },
   "provenance": {
-    "source": "git:egpivo/longtail-exit-radar",
+    "source": "git:egpivo/longtail-intelligence",
     "path": "src/mcp/provider.ts",
     "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
     "reviewedAt": "2026-12-14"

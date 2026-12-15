@@ -224,7 +224,7 @@
           "type": "string"
         },
         "source": {
-          "const": "git:egpivo/longtail-exit-radar",
+          "const": "git:egpivo/longtail-intelligence",
           "type": "string"
         }
       },
