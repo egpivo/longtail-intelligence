@@ -3,7 +3,7 @@ import type { Unresolved } from "../evidence/types.ts";
 import { buildRadar, type RadarReport } from "../radar/scan.ts";
 import type { CoinGeckoClient } from "../sources/coingecko.ts";
 import { buildFactSheet, endpointOf, type Fact } from "./facts.ts";
-import type { ChatMessage, LlmClient } from "./llm.ts";
+import type { ChatMessage, LlmChatClient } from "./llm.ts";
 import { extractJson, SECTION_KEYS, validateModelReport, type ModelReport, type SectionKey } from "./report.ts";
 import { selectByMint, selectFromRadar, type Selection, type SelectionInput } from "./select.ts";
 
@@ -27,7 +27,7 @@ export const DEFAULT_RESEARCH_MODEL = "MiniMax-M2.7";
 
 export interface ResearchDeps {
   cg: Pick<CoinGeckoClient, "discoverPools" | "tokensMulti" | "tokenPools" | "token" | "tokenInfo">;
-  llm: LlmClient | null;
+  llm: LlmChatClient | null;
   now?: () => Date;
   /** Override radar builder (tests). */
   radar?: () => Promise<RadarReport>;

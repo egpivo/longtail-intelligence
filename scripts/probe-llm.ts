@@ -2,7 +2,7 @@
  * MiniMax capability probe (G2 gate). Never prints the key.
  * Usage: npm run probe:llm [-- MiniMax-M3,MiniMax-M4]
  */
-import { MiniMaxClient, type ChatMessage, type ToolDef } from "../src/agent/llm.ts";
+import { LlmClient, type ChatMessage, type ToolDef } from "../src/agent/llm.ts";
 
 const key = process.env.LLM_API_KEY ?? "";
 if (!key) { console.log("LLM_API_KEY: absent"); process.exit(1); }
@@ -26,7 +26,7 @@ const rows: Row[] = [];
 const rec = (model: string, check: string, pass: boolean, note = "") => { rows.push({ model, check, pass, note }); console.log(`${pass ? "PASS" : "FAIL"} ${model} ${check} ${note}`); };
 
 for (const model of models) {
-  const llm = new MiniMaxClient({ apiKey: key, model });
+  const llm = new LlmClient({ apiKey: key, model });
   const t0 = Date.now();
   try {
     // 1. basic chat

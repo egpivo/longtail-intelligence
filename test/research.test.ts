@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildFactSheet, type Fact } from "../src/agent/facts.ts";
-import type { ChatMessage, ChatResult, LlmClient } from "../src/agent/llm.ts";
-import { MiniMaxClient } from "../src/agent/llm.ts";
+import type { ChatMessage, ChatResult, LlmChatClient } from "../src/agent/llm.ts";
+import { LlmClient } from "../src/agent/llm.ts";
 import { claimedNumbers, numbersIn, numericExpressions, validateModelReport } from "../src/agent/report.ts";
 import { buildMessages, classifyGaps, DISCLAIMER, liquidityOnlyTokenReport, MAX_LLM_ATTEMPTS, NotRequestedError, runResearch, SYSTEM_PROMPT } from "../src/agent/research.ts";
 import { parseCriteria, selectFromRadar, SelectionError, validateMint } from "../src/agent/select.ts";
@@ -80,7 +80,7 @@ function cgSetup(s: CgScenario = {}) {
 
 function fakeLlm(respond: (messages: ChatMessage[], call: number) => string | Error) {
   const seen: ChatMessage[][] = [];
-  const llm: LlmClient = {
+  const llm: LlmChatClient = {
     async chat({ messages }) {
       seen.push(structuredClone(messages));
       const out = respond(messages, seen.length);
@@ -212,7 +212,7 @@ describe("research workflow (mocked CoinGecko + MiniMax)", () => {
   it("returns facts_only on MiniMax API failure, without retrying, and never leaks the key", async () => {
     const { cg } = cgSetup();
     const calls: string[] = [];
-    const llm = new MiniMaxClient({
+    const llm = new LlmClient({
       apiKey: MM_KEY,
       fetchImpl: async (u) => (calls.push(u), new Response(JSON.stringify({ error: `bad key ${MM_KEY}` }), { status: 401 })),
     });

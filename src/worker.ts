@@ -1,7 +1,7 @@
 import { BadRequestError, buildTokenReport } from "./api/token.ts";
 import { BadSortError, buildRadar, sortCandidates } from "./radar/scan.ts";
 import { resolveToken } from "./resolve/token.ts";
-import { MiniMaxClient } from "./agent/llm.ts";
+import { LlmClient } from "./agent/llm.ts";
 import { DEFAULT_RESEARCH_MODEL, runResearch } from "./agent/research.ts";
 import { parseCriteria, SelectionError, validateMint, type SelectionInput } from "./agent/select.ts";
 import { SolanaRpc } from "./solana/mint.ts";
@@ -66,10 +66,10 @@ export function makeDeps(env: Env) {
     rpc: new SolanaRpc({ url: env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com" }),
     jupiter: new JupiterClient({ apiKey: env.JUPITER_API_KEY }),
     llm: env.LLM_API_KEY
-      ? new MiniMaxClient({ apiKey: env.LLM_API_KEY, baseUrl: env.LLM_BASE_URL, model: env.LLM_MODEL, timeoutMs: LLM_TIMEOUT_MS })
+      ? new LlmClient({ apiKey: env.LLM_API_KEY, baseUrl: env.LLM_BASE_URL, model: env.LLM_MODEL, timeoutMs: LLM_TIMEOUT_MS })
       : null,
     researchLlm: env.LLM_API_KEY
-      ? new MiniMaxClient({ apiKey: env.LLM_API_KEY, baseUrl: env.LLM_BASE_URL, model: env.LLM_RESEARCH_MODEL || DEFAULT_RESEARCH_MODEL, timeoutMs: LLM_TIMEOUT_MS })
+      ? new LlmClient({ apiKey: env.LLM_API_KEY, baseUrl: env.LLM_BASE_URL, model: env.LLM_RESEARCH_MODEL || DEFAULT_RESEARCH_MODEL, timeoutMs: LLM_TIMEOUT_MS })
       : null,
   };
 }

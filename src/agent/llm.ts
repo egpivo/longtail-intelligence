@@ -32,7 +32,7 @@ export interface ChatResult {
   raw: ChatMessage;
 }
 
-export interface LlmClient {
+export interface LlmChatClient {
   chat(args: { messages: ChatMessage[]; tools?: ToolDef[]; toolChoice?: "auto" | "none" | "required"; maxTokens?: number }): Promise<ChatResult>;
 }
 
@@ -51,7 +51,7 @@ export function redactSecret(text: string, secret: string): string {
 }
 
 /** MiniMax over its OpenAI-compatible /chat/completions, through the secure transport. */
-export class MiniMaxClient implements LlmClient {
+export class LlmClient implements LlmChatClient {
   readonly #key: string;
   readonly #base: string;
   readonly model: string;
@@ -67,7 +67,7 @@ export class MiniMaxClient implements LlmClient {
     this.#timeoutMs = opts.timeoutMs ?? 90_000;
   }
 
-  async chat(args: Parameters<LlmClient["chat"]>[0]): Promise<ChatResult> {
+  async chat(args: Parameters<LlmChatClient["chat"]>[0]): Promise<ChatResult> {
     const body: Record<string, unknown> = { model: this.model, messages: args.messages, max_tokens: args.maxTokens ?? 2048 };
     if (args.tools?.length) {
       body.tools = args.tools;
