@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "longtail": {
+      "url": "https://longtail-exit-radar.proofmeter.workers.dev/mcp",
+      "auth": {
+        "CLIENT_ID": "OWNER_APPROVED_GROK_CLIENT_ID",
+        "scopes": ["longtail.read", "longtail.routing_probe"]
+      }
+    }
+  }
+}

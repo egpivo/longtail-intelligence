@@ -1,0 +1,216 @@
+{
+  "manifestVersion": "cordis.capability/v1",
+  "id": "longtail.discover_tokens",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Discover Solana long-tail token candidates from CoinGecko trending/new pools with independent reported metrics; no score or ranking.",
+  "supports": {
+    "intents": [
+      "A"
+    ],
+    "facts": [
+      "candidate_tokens",
+      "reported_market_metrics"
+    ]
+  },
+  "interface": {
+    "kind": "mcp_tool",
+    "server": "longtail",
+    "tool": "discover_tokens",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "default": 10,
+          "description": "Candidates to enrich (≤ 10).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "sort": {
+          "description": "Backend sort field; reorders the selected candidates only.",
+          "type": "string",
+          "enum": [
+            "selectionOrder",
+            "discoveryOrder",
+            "discoverySource",
+            "tvl",
+            "volumeH24",
+            "top1TvlShare",
+            "effectivePoolsTvl",
+            "turnoverH24"
+          ]
+        },
+        "order": {
+          "default": "desc",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        "traceId": {
+          "description": "Workflow binding: the traceId you will pass to record_execution_trace. Stored in this call's server receipt; not an execution parameter.",
+          "type": "string",
+          "pattern": "^trace_[0-9a-f-]{8,64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            },
+            "tool": {
+              "type": "string",
+              "const": "discover_tokens"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "duplicateOf": {
+              "type": "string"
+            },
+            "callId": {
+              "type": "string",
+              "pattern": "^call_[0-9a-f-]{36}$",
+              "description": "Server-issued receipt of this call; pass it as step s1 callId to record_execution_trace."
+            },
+            "data": {
+              "description": "Opaque payload: shape defined by provider.ts and the research engines; not typed by this contract."
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "runId",
+            "callId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": false
+            },
+            "tool": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "capability",
+                "invalid_args",
+                "limit",
+                "not_found",
+                "duplicate_running",
+                "upstream",
+                "internal",
+                "conflict",
+                "approval_required",
+                "approval_pending",
+                "approval_rejected",
+                "approval_expired",
+                "approval_revoked",
+                "approval_invalid",
+                "approval_mismatch",
+                "approval_replayed",
+                "approval_in_progress",
+                "approval_interrupted",
+                "approval_unavailable",
+                "policy_denied",
+                "illegal_transition"
+              ]
+            },
+            "retryAfterSec": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "error",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "schemaHash": "sha256:ec8db1413787b24244f78723dc20aa11c9bc18962af4db8483802f54d075df57",
+    "notes": [
+      "Request bound: 2 discovery feed calls + ceil(limit / 30) token summary calls + up to limit token-pool calls = 13 at limit 10 (maxRequestsPerCall). In-memory caching can reduce actual outbound HTTP traffic below the counted calls.",
+      "Request accounting: CoinGecko calls are counted per client method call, including SourceClient cache hits; Jupiter quotes are counted when handed to the transport. Journal and trace totals are conservative provider-accounted call counts, not guaranteed exact wire-level HTTP request counts."
+    ]
+  },
+  "runtime": {
+    "mode": "bundled",
+    "mcpProtocol": [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05",
+      "2024-10-07"
+    ],
+    "transport": [
+      "streamable_http",
+      "stdio"
+    ]
+  },
+  "dependencies": [],
+  "externalApis": [
+    {
+      "name": "coingecko_onchain",
+      "auth": "operator_key"
+    }
+  ],
+  "permissions": {
+    "scopes": [
+      "longtail.read"
+    ],
+    "sideEffects": [
+      "upstream_requests",
+      "journal_write",
+      "receipt_write",
+      "limiter_event"
+    ],
+    "onChain": "none"
+  },
+  "resources": {
+    "upstreamRequests": "bounded",
+    "requestBudget": "upstreamRequestBound = 2 discovery feed calls + ceil(limit / 30) token summary calls + up to limit token-pool calls; 13 at the maximum limit of 10",
+    "maxRequestsPerCall": 13,
+    "rateLimit": "counts against 30 read calls per hour per principal (DEFAULT_LIMITS.maxReadCallsPerPrincipal)",
+    "approval": "none"
+  },
+  "cache": {
+    "result": "not_cached",
+    "notes": "No dedupe: each call writes a new journal record. CoinGecko source responses are cached in memory for 60 s per isolate (SourceClient); counted calls include cache hits."
+  },
+  "provenance": {
+    "source": "git:egpivo/longtail-exit-radar",
+    "path": "src/mcp/provider.ts",
+    "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
+    "reviewedAt": "2026-12-14"
+  },
+  "compatibility": {
+    "minHost": {
+      "claude-code": ">=2.1.153"
+    },
+    "conflicts": [],
+    "replaces": []
+  }
+}

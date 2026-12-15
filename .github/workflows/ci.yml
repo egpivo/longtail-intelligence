@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses SHA-256 git objects; actions/checkout initialises a
+      # SHA-1 repo and fails ("mismatched algorithms"). git clone detects the
+      # object format. Auth uses the built-in workflow token as a header (as
+      # actions/checkout does), never in the URL. No custom secrets.
+      - name: Checkout (SHA-256 repo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.head_ref || github.ref_name }}
+        run: |
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            clone --depth 1 --branch "$REF" "https://github.com/$REPO.git" .
+          git rev-parse --show-object-format
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run registry:check   # capability manifests vs runtime schemas; generated index up to date
+      - run: npm run skills:check   # generated Agent Skills packages match the canonical SKILL.md
+      - run: npm run build   # before tests, so the bundle secret-isolation test runs
+      - run: npm test
+      - run: npx wrangler deploy --dry-run --outdir /tmp/wrangler-dry-run

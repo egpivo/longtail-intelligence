@@ -1,0 +1,56 @@
+{
+  "tableVersion": "cordis.intents/v1",
+  "intents": {
+    "A": {
+      "name": "discovery",
+      "defaultFacts": [
+        "candidate_tokens"
+      ],
+      "facts": {
+        "candidate_tokens": "longtail.discover_tokens",
+        "reported_market_metrics": "longtail.discover_tokens"
+      }
+    },
+    "B": {
+      "name": "exitability",
+      "defaultFacts": [
+        "router_dependency",
+        "fallback_quality",
+        "route_composition",
+        "provenance",
+        "request_accounting"
+      ],
+      "facts": {
+        "router_dependency": "longtail.run_router_loo",
+        "fallback_quality": "longtail.run_router_loo",
+        "quote_availability": "longtail.run_router_loo",
+        "size_sensitivity": "longtail.run_router_loo",
+        "route_composition": "longtail.run_router_loo",
+        "provenance": "longtail.get_research_evidence",
+        "request_accounting": "longtail.get_research_evidence"
+      }
+    },
+    "C": {
+      "name": "evidence_lookup",
+      "defaultFacts": [
+        "evidence"
+      ],
+      "facts": {
+        "evidence": "longtail.get_research_evidence",
+        "provenance": "longtail.get_research_evidence",
+        "request_accounting": "longtail.get_research_evidence"
+      }
+    },
+    "D": {
+      "name": "route_composition",
+      "defaultFacts": [
+        "route_composition",
+        "provenance"
+      ],
+      "facts": {
+        "route_composition": "longtail.inspect_route_composition",
+        "provenance": "longtail.get_research_evidence"
+      }
+    }
+  }
+}

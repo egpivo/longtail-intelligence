@@ -1,0 +1,16 @@
+{
+  "name": "longtail-intelligence",
+  "owner": {
+    "name": "egpivo"
+  },
+  "metadata": {
+    "description": "LongTail Exit Radar research tools for Claude Code (remote MCP)."
+  },
+  "plugins": [
+    {
+      "name": "longtail-research",
+      "source": "./plugins/longtail-research",
+      "description": "Remote MCP research tools for Solana long-tail tokens (Auth0 sign-in). No wallet or transactions; tools call upstream APIs and keep per-user evidence records."
+    }
+  ]
+}

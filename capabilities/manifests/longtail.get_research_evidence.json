@@ -1,0 +1,182 @@
+{
+  "manifestVersion": "cordis.capability/v1",
+  "id": "longtail.get_research_evidence",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Return the caller's journal record of an existing run: args, config, budget, requests issued, timestamps, provenance, metrics, validation and unresolved fields.",
+  "supports": {
+    "intents": [
+      "B",
+      "C",
+      "D"
+    ],
+    "facts": [
+      "evidence",
+      "provenance",
+      "request_accounting"
+    ]
+  },
+  "interface": {
+    "kind": "mcp_tool",
+    "server": "longtail",
+    "tool": "get_research_evidence",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string",
+          "pattern": "^run_[0-9a-f-]{8,64}$"
+        },
+        "includeRaw": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "runId"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            },
+            "tool": {
+              "type": "string",
+              "const": "get_research_evidence"
+            },
+            "runId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duplicateOf": {
+              "type": "string"
+            },
+            "data": {
+              "description": "Opaque payload: shape defined by provider.ts and the research engines; not typed by this contract."
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "runId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": false
+            },
+            "tool": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "capability",
+                "invalid_args",
+                "limit",
+                "not_found",
+                "duplicate_running",
+                "upstream",
+                "internal",
+                "conflict",
+                "approval_required",
+                "approval_pending",
+                "approval_rejected",
+                "approval_expired",
+                "approval_revoked",
+                "approval_invalid",
+                "approval_mismatch",
+                "approval_replayed",
+                "approval_in_progress",
+                "approval_interrupted",
+                "approval_unavailable",
+                "policy_denied",
+                "illegal_transition"
+              ]
+            },
+            "retryAfterSec": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "error",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "schemaHash": "sha256:967b0998214dba47e971d9fd05a201297cd15632eb6e15f97e563cc468fad2e4",
+    "notes": []
+  },
+  "runtime": {
+    "mode": "bundled",
+    "mcpProtocol": [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05",
+      "2024-10-07"
+    ],
+    "transport": [
+      "streamable_http",
+      "stdio"
+    ]
+  },
+  "dependencies": [],
+  "externalApis": [],
+  "permissions": {
+    "scopes": [
+      "longtail.read"
+    ],
+    "sideEffects": [
+      "limiter_event"
+    ],
+    "onChain": "none"
+  },
+  "resources": {
+    "upstreamRequests": "none",
+    "requestBudget": "0",
+    "maxRequestsPerCall": 0,
+    "rateLimit": "counts against 30 read calls per hour per principal (DEFAULT_LIMITS.maxReadCallsPerPrincipal)",
+    "approval": "none"
+  },
+  "cache": {
+    "result": "not_cached",
+    "notes": "Historical record at its own timestamps; never current market evidence."
+  },
+  "provenance": {
+    "source": "git:egpivo/longtail-exit-radar",
+    "path": "src/mcp/provider.ts",
+    "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
+    "reviewedAt": "2026-12-14"
+  },
+  "compatibility": {
+    "minHost": {
+      "claude-code": ">=2.1.153"
+    },
+    "conflicts": [],
+    "replaces": []
+  }
+}

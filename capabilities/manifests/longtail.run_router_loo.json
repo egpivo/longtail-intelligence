@@ -1,0 +1,388 @@
+{
+  "manifestVersion": "cordis.capability/v1",
+  "id": "longtail.run_router_loo",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Live matched router leave-one-out quote experiment on Jupiter V2 /order without taker (quote stage only); computes LOO bps and fallback ratio deterministically.",
+  "supports": {
+    "intents": [
+      "B"
+    ],
+    "facts": [
+      "router_dependency",
+      "fallback_quality",
+      "quote_availability",
+      "size_sensitivity",
+      "route_composition"
+    ]
+  },
+  "interface": {
+    "kind": "mcp_tool",
+    "server": "longtail",
+    "tool": "run_router_loo",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mint": {
+          "type": "string",
+          "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$",
+          "description": "Token to sell for USDC."
+        },
+        "sizesUsd": {
+          "minItems": 1,
+          "maxItems": 3,
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 100000
+          },
+          "description": "Order sizes in USD (1–3)."
+        },
+        "routers": {
+          "default": [
+            "metis",
+            "jupiterz",
+            "dflow",
+            "okx"
+          ],
+          "description": "Routers to exclude one at a time.",
+          "minItems": 1,
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "metis",
+              "jupiterz",
+              "dflow",
+              "okx"
+            ]
+          }
+        },
+        "observationsPerSize": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "seed": {
+          "default": 20260823,
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "maxDriftBps": {
+          "default": 5,
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 50
+        },
+        "maxBracketSpanSec": {
+          "default": 20,
+          "type": "number",
+          "minimum": 5,
+          "maximum": 60
+        },
+        "idempotencyKey": {
+          "description": "Same key + same args returns the existing run.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,64}$"
+        },
+        "traceId": {
+          "description": "Workflow binding: the traceId you will pass to record_execution_trace. Stored in this call's server receipt; not an execution parameter.",
+          "type": "string",
+          "pattern": "^trace_[0-9a-f-]{8,64}$"
+        },
+        "harness": {
+          "description": "D32 server-side approval binding (required for remote callers): workflowId, runId, toolCallId from request_approval and the single-use approvalToken from get_approval_status. Not an execution parameter.",
+          "type": "object",
+          "properties": {
+            "workflowId": {
+              "type": "string",
+              "pattern": "^wf_[0-9a-f-]{36}$"
+            },
+            "runId": {
+              "type": "string",
+              "pattern": "^hrun_[0-9a-f-]{36}$"
+            },
+            "toolCallId": {
+              "type": "string",
+              "pattern": "^tc_[0-9a-f-]{36}$"
+            },
+            "approvalToken": {
+              "type": "string",
+              "pattern": "^lta_[A-Za-z0-9_-]{43}$",
+              "description": "Single-use token returned once by get_approval_status after a human approved the request in the browser."
+            }
+          },
+          "required": [
+            "workflowId",
+            "runId",
+            "toolCallId",
+            "approvalToken"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mint",
+        "sizesUsd"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            },
+            "tool": {
+              "type": "string",
+              "const": "run_router_loo"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "duplicateOf": {
+              "type": "string"
+            },
+            "callId": {
+              "type": "string",
+              "pattern": "^call_[0-9a-f-]{36}$",
+              "description": "Server-issued receipt of this call; pass it as step s1 callId to record_execution_trace."
+            },
+            "data": {
+              "description": "Opaque payload: shape defined by provider.ts and the research engines; not typed by this contract."
+            },
+            "evidence": {
+              "description": "Remote approval-gated calls only (D32): the authoritative longtail.evidence/v1 reference created by the server. Record it as is; never rebuild it.",
+              "type": "object",
+              "properties": {
+                "schemaVersion": {
+                  "type": "string",
+                  "const": "longtail.evidence/v1"
+                },
+                "kind": {
+                  "type": "string",
+                  "const": "journal_run"
+                },
+                "tool": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "journalRunId": {
+                  "type": "string",
+                  "pattern": "^run_[0-9a-f-]{8,64}$"
+                },
+                "receiptCallId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^call_[0-9a-f-]{36}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "duplicateOf": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^run_[0-9a-f-]{8,64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "argsHash": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "workflowId": {
+                  "type": "string",
+                  "pattern": "^wf_[0-9a-f-]{36}$"
+                },
+                "harnessRunId": {
+                  "type": "string",
+                  "pattern": "^hrun_[0-9a-f-]{36}$"
+                },
+                "toolCallId": {
+                  "type": "string",
+                  "pattern": "^tc_[0-9a-f-]{36}$"
+                },
+                "requestId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^apr_[0-9a-f]{32}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "recordedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": [
+                "schemaVersion",
+                "kind",
+                "tool",
+                "journalRunId",
+                "receiptCallId",
+                "duplicateOf",
+                "argsHash",
+                "workflowId",
+                "harnessRunId",
+                "toolCallId",
+                "requestId",
+                "recordedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "runId",
+            "callId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": false
+            },
+            "tool": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "capability",
+                "invalid_args",
+                "limit",
+                "not_found",
+                "duplicate_running",
+                "upstream",
+                "internal",
+                "conflict",
+                "approval_required",
+                "approval_pending",
+                "approval_rejected",
+                "approval_expired",
+                "approval_revoked",
+                "approval_invalid",
+                "approval_mismatch",
+                "approval_replayed",
+                "approval_in_progress",
+                "approval_interrupted",
+                "approval_unavailable",
+                "policy_denied",
+                "illegal_transition"
+              ]
+            },
+            "retryAfterSec": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "error",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "schemaHash": "sha256:8d78eb7fc23acd9b4e90b62b9674f0c75c73bb19784625010fc92131d056f80c",
+    "notes": [
+      "Refinements not expressible in JSON Schema: routers must be distinct; sizesUsd must be distinct.",
+      "observationsPerSize=2 is allowed on direct tool calls, but a computed budget above 30 (maxRequestsPerCall) is rejected before any upstream request.",
+      "approval: per_call is server-enforced for remote (http) callers (D32): each call needs a single-use approval token issued after the human approved that exact call in the browser channel (/approvals). Local stdio is not gated. Scopes, budgets and rate limits remain server-enforced.",
+      "Request accounting: CoinGecko calls are counted per client method call, including SourceClient cache hits; Jupiter quotes are counted when handed to the transport. Journal and trace totals are conservative provider-accounted call counts, not guaranteed exact wire-level HTTP request counts."
+    ]
+  },
+  "runtime": {
+    "mode": "bundled",
+    "mcpProtocol": [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05",
+      "2024-10-07"
+    ],
+    "transport": [
+      "streamable_http",
+      "stdio"
+    ]
+  },
+  "dependencies": [],
+  "externalApis": [
+    {
+      "name": "jupiter_v2_order",
+      "auth": "operator_key"
+    },
+    {
+      "name": "coingecko_onchain",
+      "auth": "operator_key"
+    }
+  ],
+  "permissions": {
+    "scopes": [
+      "longtail.routing_probe"
+    ],
+    "sideEffects": [
+      "upstream_requests",
+      "journal_write",
+      "receipt_write",
+      "limiter_event"
+    ],
+    "onChain": "none"
+  },
+  "resources": {
+    "upstreamRequests": "bounded",
+    "requestBudget": "sizesUsd x observationsPerSize x (2 + routers) + 1 reference price (probeBudget); 7/13/19 for 1/2/3 sizes with observationsPerSize=1 and 4 routers",
+    "maxRequestsPerCall": 30,
+    "rateLimit": "5 probes per hour per principal, 1 concurrent per principal, 2 concurrent and 300 requests per hour globally (DEFAULT_LIMITS)",
+    "approval": "per_call"
+  },
+  "cache": {
+    "result": "dedupe_window",
+    "notes": "Identical normalized args dedupe within 600 s; with a matching idempotencyKey and otherwise identical args, reuse extends beyond 600 s. A key alone never dedupes different args. traceId is excluded from args and dedupe identity."
+  },
+  "provenance": {
+    "source": "git:egpivo/longtail-exit-radar",
+    "path": "src/mcp/provider.ts",
+    "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
+    "reviewedAt": "2026-12-14"
+  },
+  "compatibility": {
+    "minHost": {
+      "claude-code": ">=2.1.153"
+    },
+    "conflicts": [],
+    "replaces": []
+  }
+}

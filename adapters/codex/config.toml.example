@@ -1,0 +1,33 @@
+# LongTail MCP for OpenAI Codex (CLI, IDE extension and desktop app share config.toml).
+# Copy into ~/.codex/config.toml, or into <project>/.codex/config.toml (trusted projects only).
+# Validated offline by: npm run agents:check-codex   (needs the codex CLI; makes no network request)
+#
+# NOT USABLE YET: the LongTail Auth0 tenant has no Codex client. Registration is off (no DCR,
+# no CIMD) and the server's azp allowlist contains only the Claude Code client. Replace
+# client_id only after the Owner creates the Codex Native application and adds it to
+# AUTH0_ALLOWED_CLIENT_IDS (docs/MULTI_AGENT_COMPATIBILITY_V1.md, "Codex OAuth client").
+# Never put the Claude Code client id here.
+
+[mcp_servers.longtail]
+url = "https://longtail-exit-radar.proofmeter.workers.dev/mcp"
+scopes = ["longtail.read", "longtail.routing_probe"]
+enabled_tools = ["discover_tokens", "inspect_route_composition", "get_research_evidence", "run_router_loo", "resolve_capabilities", "record_execution_trace", "request_approval", "get_approval_status", "get_research_report"]
+# Prompt for every tool the server does not mark read-only (discover_tokens,
+# run_router_loo, record_execution_trace).
+default_tools_approval_mode = "writes"
+
+# callback_url is required for a fixed redirect. Without it Codex (0.172.0 and main, source
+# codex-rs/rmcp-client/src/perform_oauth_login.rs) appends a server-specific callback id:
+# http://127.0.0.1:8766/callback/wjR46qNVhivo. With callback_url (no port) plus callback_port,
+# Codex inserts the listener port and, because the LongTail Auth0 tenant advertises
+# authorization_response_iss_parameter_supported (issuer-bound mode), uses it as is:
+#   redirect_uri = http://127.0.0.1:8766/callback
+[mcp_servers.longtail.oauth]
+client_id = "OWNER_APPROVED_CODEX_CLIENT_ID"
+callback_url = "http://127.0.0.1/callback"
+callback_port = 8766
+
+# Live quote experiment: always ask. Host-side prompt; since D32 the server also requires its
+# own single-use browser approval for every run_router_loo call (host auto-approval cannot satisfy it).
+[mcp_servers.longtail.tools.run_router_loo]
+approval_mode = "prompt"

@@ -1,0 +1,1169 @@
+{
+  "manifestVersion": "cordis.capability/v1",
+  "id": "cordis.record_execution_trace",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Persist the caller's execution trace after re-resolving the plan and verifying every referenced runId against the caller's own journal; journal-derived request totals only.",
+  "supports": {
+    "intents": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "facts": [
+      "execution_trace"
+    ]
+  },
+  "interface": {
+    "kind": "mcp_tool",
+    "server": "longtail",
+    "tool": "record_execution_trace",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "traceId": {
+          "type": "string",
+          "pattern": "^trace_[0-9a-f-]{8,64}$",
+          "description": "Caller-generated id (trace_<uuid>). A retry must reuse it."
+        },
+        "resolverInput": {
+          "type": "object",
+          "properties": {
+            "intentType": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "description": "A discovery · B exitability · C evidence lookup · D route composition"
+            },
+            "requestedFacts": {
+              "default": [],
+              "description": "Facts the user asked for, e.g. router_dependency; empty = the intent's defaults. Unknown facts yield a CapabilityGap.",
+              "maxItems": 8,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{1,47}$"
+              }
+            },
+            "mint": {
+              "description": "Solana mint exactly as the user supplied it. Never derived from a symbol.",
+              "type": "string",
+              "maxLength": 64
+            },
+            "symbol": {
+              "description": "Token symbol if the user gave only a symbol; it is never resolved to a mint.",
+              "type": "string",
+              "maxLength": 32
+            },
+            "runId": {
+              "description": "Existing LongTail runId (intents C and D).",
+              "type": "string",
+              "maxLength": 80
+            },
+            "sizesUsd": {
+              "description": "Requested exit sizes in USD (intent B).",
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "routers": {
+              "description": "Narrow the routers to exclude (distinct); default: all documented routers.",
+              "minItems": 1,
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "metis",
+                  "jupiterz",
+                  "dflow",
+                  "okx"
+                ]
+              }
+            }
+          },
+          "required": [
+            "intentType"
+          ],
+          "additionalProperties": false,
+          "description": "Exactly the input passed to resolve_capabilities; the server re-resolves it."
+        },
+        "resolutionId": {
+          "type": "string",
+          "pattern": "^res_[0-9a-f]{32}$",
+          "description": "resolutionId returned by resolve_capabilities."
+        },
+        "runIds": {
+          "default": [],
+          "description": "runIds returned by tools in this workflow; each must exist in your journal.",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^run_[0-9a-f-]{8,64}$"
+          }
+        },
+        "steps": {
+          "default": [],
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stepId": {
+                "type": "string",
+                "pattern": "^s\\d{1,2}$"
+              },
+              "tool": {
+                "type": "string",
+                "enum": [
+                  "discover_tokens",
+                  "inspect_route_composition",
+                  "get_research_evidence",
+                  "run_router_loo",
+                  "resolve_capabilities",
+                  "record_execution_trace",
+                  "request_approval",
+                  "get_approval_status",
+                  "get_research_report"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "error",
+                  "skipped",
+                  "not_reached"
+                ]
+              },
+              "runId": {
+                "type": "string",
+                "pattern": "^run_[0-9a-f-]{8,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "pattern": "^call_[0-9a-f-]{36}$"
+              },
+              "errorCode": {
+                "type": "string",
+                "enum": [
+                  "capability",
+                  "invalid_args",
+                  "limit",
+                  "not_found",
+                  "duplicate_running",
+                  "upstream",
+                  "internal",
+                  "conflict",
+                  "approval_required",
+                  "approval_pending",
+                  "approval_rejected",
+                  "approval_expired",
+                  "approval_revoked",
+                  "approval_invalid",
+                  "approval_mismatch",
+                  "approval_replayed",
+                  "approval_in_progress",
+                  "approval_interrupted",
+                  "approval_unavailable",
+                  "policy_denied",
+                  "illegal_transition"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "stepId",
+              "tool",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "partial",
+            "stopped",
+            "awaiting_user",
+            "clarification",
+            "capability_gap",
+            "failed"
+          ]
+        },
+        "unresolved": {
+          "default": [],
+          "maxItems": 32,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "traceId",
+        "resolverInput",
+        "resolutionId",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            },
+            "tool": {
+              "type": "string",
+              "const": "record_execution_trace"
+            },
+            "runId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duplicateOf": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "traceVersion": {
+                  "type": "string",
+                  "const": "cordis.trace/v1"
+                },
+                "traceId": {
+                  "type": "string"
+                },
+                "principalId": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "contentHash": {
+                  "type": "string"
+                },
+                "resolution": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "plan"
+                        },
+                        "planId": {
+                          "type": "string"
+                        },
+                        "resolutionId": {
+                          "type": "string"
+                        },
+                        "intentType": {
+                          "type": "string",
+                          "enum": [
+                            "A",
+                            "B",
+                            "C",
+                            "D"
+                          ]
+                        },
+                        "requestedFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "registry": {
+                          "type": "object",
+                          "properties": {
+                            "indexHash": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "indexHash"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "decisions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "capabilityId": {
+                                "type": "string"
+                              },
+                              "version": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "accepted": {
+                                "type": "boolean"
+                              },
+                              "reasons": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "capabilityId",
+                              "version",
+                              "accepted",
+                              "reasons"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "capabilities": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "version": {
+                                "type": "string"
+                              },
+                              "manifestHash": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "version",
+                              "manifestHash"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "requiredScopes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "steps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "stepId": {
+                                "type": "string"
+                              },
+                              "capabilityId": {
+                                "type": "string"
+                              },
+                              "tool": {
+                                "type": "string"
+                              },
+                              "args": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {}
+                              },
+                              "dependsOn": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "afterIfExecuted": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "condition": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "onError": {
+                                "type": "string",
+                                "enum": [
+                                  "stop",
+                                  "partial_report"
+                                ]
+                              },
+                              "approval": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "const": "user_confirmation"
+                                      },
+                                      "reason": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "reason"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "stepId",
+                              "capabilityId",
+                              "tool",
+                              "args",
+                              "dependsOn",
+                              "afterIfExecuted",
+                              "condition",
+                              "onError",
+                              "approval"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "budget": {
+                          "type": "object",
+                          "properties": {
+                            "totalRequests": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "quoteExperimentRequests": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "referencePriceRequests": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "source": {
+                              "type": "string"
+                            },
+                            "accountingSource": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "totalRequests",
+                            "quoteExperimentRequests",
+                            "referencePriceRequests",
+                            "source",
+                            "accountingSource"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "approvals": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "stepId": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "const": "user_confirmation"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "stepId",
+                              "kind",
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "skipped": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "capabilityId": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "capabilityId",
+                              "reason"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "stopAfter": {
+                          "type": "string",
+                          "enum": [
+                            "completion",
+                            "user_selection"
+                          ]
+                        },
+                        "next": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "planId",
+                        "resolutionId",
+                        "intentType",
+                        "requestedFacts",
+                        "registry",
+                        "decisions",
+                        "capabilities",
+                        "requiredScopes",
+                        "steps",
+                        "budget",
+                        "approvals",
+                        "skipped",
+                        "stopAfter",
+                        "next"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "clarification"
+                        },
+                        "resolutionId": {
+                          "type": "string"
+                        },
+                        "intentType": {
+                          "type": "string",
+                          "enum": [
+                            "A",
+                            "B",
+                            "C",
+                            "D"
+                          ]
+                        },
+                        "requestedFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "registry": {
+                          "type": "object",
+                          "properties": {
+                            "indexHash": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "indexHash"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "decisions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "capabilityId": {
+                                "type": "string"
+                              },
+                              "version": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "accepted": {
+                                "type": "boolean"
+                              },
+                              "reasons": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "capabilityId",
+                              "version",
+                              "accepted",
+                              "reasons"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "field": {
+                          "type": "string"
+                        },
+                        "question": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "resolutionId",
+                        "intentType",
+                        "requestedFacts",
+                        "registry",
+                        "decisions",
+                        "code",
+                        "field",
+                        "question"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "capability_gap"
+                        },
+                        "resolutionId": {
+                          "type": "string"
+                        },
+                        "intentType": {
+                          "type": "string",
+                          "enum": [
+                            "A",
+                            "B",
+                            "C",
+                            "D"
+                          ]
+                        },
+                        "requestedFacts": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "registry": {
+                          "type": "object",
+                          "properties": {
+                            "indexHash": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "indexHash"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "decisions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "capabilityId": {
+                                "type": "string"
+                              },
+                              "version": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "accepted": {
+                                "type": "boolean"
+                              },
+                              "reasons": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "capabilityId",
+                              "version",
+                              "accepted",
+                              "reasons"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "gaps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "fact": {
+                                "type": "string"
+                              },
+                              "why_unmet": {
+                                "type": "string"
+                              },
+                              "candidates_rejected": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "capabilityId": {
+                                      "type": "string"
+                                    },
+                                    "version": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "reasons": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "capabilityId",
+                                    "version",
+                                    "reasons"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "nearest_existing": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "component_that_would_change": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "fact",
+                              "why_unmet",
+                              "candidates_rejected",
+                              "nearest_existing",
+                              "component_that_would_change"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "resolutionId",
+                        "intentType",
+                        "requestedFacts",
+                        "registry",
+                        "decisions",
+                        "gaps"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "verified": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "const": "journal"
+                    },
+                    "runs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "runId": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "executed",
+                              "reused",
+                              "source"
+                            ]
+                          },
+                          "tool": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "outcome": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "finishedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "requestBudget": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "requestsIssued": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "runId",
+                          "role",
+                          "tool",
+                          "status",
+                          "outcome",
+                          "createdAt",
+                          "finishedAt",
+                          "requestBudget",
+                          "requestsIssued"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "totals": {
+                      "type": "object",
+                      "properties": {
+                        "requestsIssued": {
+                          "type": "number"
+                        },
+                        "requestBudget": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "requestsIssued",
+                        "requestBudget"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "runs",
+                    "totals",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                },
+                "reported": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "const": "agent-reported; not verified by the server"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "completed",
+                        "partial",
+                        "stopped",
+                        "awaiting_user",
+                        "clarification",
+                        "capability_gap",
+                        "failed"
+                      ]
+                    },
+                    "steps": {
+                      "default": [],
+                      "maxItems": 16,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "stepId": {
+                            "type": "string",
+                            "pattern": "^s\\d{1,2}$"
+                          },
+                          "tool": {
+                            "type": "string",
+                            "enum": [
+                              "discover_tokens",
+                              "inspect_route_composition",
+                              "get_research_evidence",
+                              "run_router_loo",
+                              "resolve_capabilities",
+                              "record_execution_trace",
+                              "request_approval",
+                              "get_approval_status",
+                              "get_research_report"
+                            ]
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "ok",
+                              "error",
+                              "skipped",
+                              "not_reached"
+                            ]
+                          },
+                          "runId": {
+                            "type": "string",
+                            "pattern": "^run_[0-9a-f-]{8,64}$"
+                          },
+                          "callId": {
+                            "type": "string",
+                            "pattern": "^call_[0-9a-f-]{36}$"
+                          },
+                          "errorCode": {
+                            "type": "string",
+                            "enum": [
+                              "capability",
+                              "invalid_args",
+                              "limit",
+                              "not_found",
+                              "duplicate_running",
+                              "upstream",
+                              "internal",
+                              "conflict",
+                              "approval_required",
+                              "approval_pending",
+                              "approval_rejected",
+                              "approval_expired",
+                              "approval_revoked",
+                              "approval_invalid",
+                              "approval_mismatch",
+                              "approval_replayed",
+                              "approval_in_progress",
+                              "approval_interrupted",
+                              "approval_unavailable",
+                              "policy_denied",
+                              "illegal_transition"
+                            ]
+                          },
+                          "note": {
+                            "type": "string",
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "stepId",
+                          "tool",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "unresolved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "status",
+                    "steps",
+                    "unresolved"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "traceVersion",
+                "traceId",
+                "principalId",
+                "createdAt",
+                "contentHash",
+                "resolution",
+                "verified",
+                "reported"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "runId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": false
+            },
+            "tool": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "capability",
+                "invalid_args",
+                "limit",
+                "not_found",
+                "duplicate_running",
+                "upstream",
+                "internal",
+                "conflict",
+                "approval_required",
+                "approval_pending",
+                "approval_rejected",
+                "approval_expired",
+                "approval_revoked",
+                "approval_invalid",
+                "approval_mismatch",
+                "approval_replayed",
+                "approval_in_progress",
+                "approval_interrupted",
+                "approval_unavailable",
+                "policy_denied",
+                "illegal_transition"
+              ]
+            },
+            "retryAfterSec": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "error",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "schemaHash": "sha256:1e6ef757200a089fda832b82cabaa767a9dfa03e665bd56ce2c18b7f32fef3d5",
+    "notes": [
+      "Refinement not expressible in JSON Schema: resolverInput.routers must be distinct.",
+      "Server-side checks: resolutionId reproduced by re-resolution; runIds distinct and verified against the caller's journal per intent (A discovery, B matching probe, C/D the source runId).",
+      "Trace totals are derived from journal requestsIssued: conservative provider-accounted call counts (CoinGecko client method calls including cache hits; Jupiter quotes handed to the transport), not guaranteed exact wire-level HTTP request counts."
+    ]
+  },
+  "runtime": {
+    "mode": "bundled",
+    "mcpProtocol": [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05",
+      "2024-10-07"
+    ],
+    "transport": [
+      "streamable_http",
+      "stdio"
+    ]
+  },
+  "dependencies": [],
+  "externalApis": [],
+  "permissions": {
+    "scopes": [
+      "longtail.read"
+    ],
+    "sideEffects": [
+      "trace_write",
+      "receipt_write",
+      "limiter_event"
+    ],
+    "onChain": "none"
+  },
+  "resources": {
+    "upstreamRequests": "none",
+    "requestBudget": "0",
+    "maxRequestsPerCall": 0,
+    "rateLimit": "counts against 30 read calls per hour per principal (DEFAULT_LIMITS.maxReadCallsPerPrincipal)",
+    "approval": "none"
+  },
+  "cache": {
+    "result": "idempotent_by_id",
+    "notes": "Same traceId and content returns the stored trace; different content is a conflict. At most 200 traces per principal (MVP retention)."
+  },
+  "provenance": {
+    "source": "git:egpivo/longtail-exit-radar",
+    "path": "src/mcp/provider.ts",
+    "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
+    "reviewedAt": "2026-12-14"
+  },
+  "compatibility": {
+    "minHost": {
+      "claude-code": ">=2.1.153"
+    },
+    "conflicts": [],
+    "replaces": []
+  }
+}

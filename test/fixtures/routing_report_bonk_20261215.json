@@ -1,0 +1,486 @@
+{
+  "harness": "routing-harness/1",
+  "generatedAt": "2026-12-15T08:04:22.569Z",
+  "pair": {
+    "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "config": {
+    "routers": [
+      "metis",
+      "jupiterz",
+      "dflow",
+      "okx"
+    ],
+    "observationsPerSize": 1,
+    "seed": 20260823,
+    "maxDriftBps": 5,
+    "maxBracketSpanMs": 20000,
+    "slippageBps": 50,
+    "maxRequests": 60,
+    "sizesUsd": [
+      100,
+      1000
+    ]
+  },
+  "sets": {
+    "attempted": 2,
+    "stable": 1,
+    "unstable": [
+      {
+        "setId": "s100-1",
+        "reasons": [
+          "A1/A2 drift 6.81 bps ≥ 5 bps"
+        ]
+      }
+    ]
+  },
+  "dependency": [
+    {
+      "router": "metis",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianLooBps": null,
+      "values": []
+    },
+    {
+      "router": "metis",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianLooBps": -0.000020062822,
+      "values": [
+        -0.000020062822
+      ]
+    },
+    {
+      "router": "jupiterz",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianLooBps": null,
+      "values": []
+    },
+    {
+      "router": "jupiterz",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianLooBps": 6.666853709913,
+      "values": [
+        6.666853709913
+      ]
+    },
+    {
+      "router": "dflow",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianLooBps": null,
+      "values": []
+    },
+    {
+      "router": "dflow",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianLooBps": -0.000120376934,
+      "values": [
+        -0.000120376934
+      ]
+    },
+    {
+      "router": "okx",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianLooBps": null,
+      "values": []
+    },
+    {
+      "router": "okx",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianLooBps": -0.000130408345,
+      "values": [
+        -0.000130408345
+      ]
+    }
+  ],
+  "fallback": [
+    {
+      "router": "metis",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianFallbackRatio": null,
+      "fallbackRouters": []
+    },
+    {
+      "router": "metis",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianFallbackRatio": 1.000000002006,
+      "fallbackRouters": [
+        "jupiterz"
+      ]
+    },
+    {
+      "router": "jupiterz",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianFallbackRatio": null,
+      "fallbackRouters": []
+    },
+    {
+      "router": "jupiterz",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianFallbackRatio": 0.999333758802,
+      "fallbackRouters": [
+        "metis"
+      ]
+    },
+    {
+      "router": "dflow",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianFallbackRatio": null,
+      "fallbackRouters": []
+    },
+    {
+      "router": "dflow",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianFallbackRatio": 1.000000012037,
+      "fallbackRouters": [
+        "jupiterz"
+      ]
+    },
+    {
+      "router": "okx",
+      "sizeUsd": 100,
+      "n": 0,
+      "medianFallbackRatio": null,
+      "fallbackRouters": []
+    },
+    {
+      "router": "okx",
+      "sizeUsd": 1000,
+      "n": 1,
+      "medianFallbackRatio": 1.00000001304,
+      "fallbackRouters": [
+        "jupiterz"
+      ]
+    }
+  ],
+  "composition": [
+    {
+      "setId": "s100-1",
+      "arm": "A1",
+      "selectedRouter": "metis",
+      "routerClass": "amm_aggregator",
+      "venues": [
+        "Scorch",
+        "Whirlpool",
+        "JupiterRfqV2"
+      ],
+      "intermediateMints": [
+        "So11111111111111111111111111111111111111112",
+        "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+      ],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s100-1",
+      "arm": "exclude:okx",
+      "selectedRouter": "metis",
+      "routerClass": "amm_aggregator",
+      "venues": [
+        "Scorch",
+        "HumidiFi"
+      ],
+      "intermediateMints": [
+        "So11111111111111111111111111111111111111112"
+      ],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s100-1",
+      "arm": "exclude:dflow",
+      "selectedRouter": "metis",
+      "routerClass": "amm_aggregator",
+      "venues": [
+        "Scorch",
+        "HumidiFi"
+      ],
+      "intermediateMints": [
+        "So11111111111111111111111111111111111111112"
+      ],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s100-1",
+      "arm": "exclude:metis",
+      "selectedRouter": "okx",
+      "routerClass": "external_aggregator",
+      "venues": [
+        "OKX DEX Router"
+      ],
+      "intermediateMints": [],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s100-1",
+      "arm": "exclude:jupiterz",
+      "selectedRouter": "metis",
+      "routerClass": "amm_aggregator",
+      "venues": [
+        "Scorch",
+        "HumidiFi"
+      ],
+      "intermediateMints": [
+        "So11111111111111111111111111111111111111112"
+      ],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s100-1",
+      "arm": "A2",
+      "selectedRouter": "metis",
+      "routerClass": "amm_aggregator",
+      "venues": [
+        "Scorch",
+        "HumidiFi"
+      ],
+      "intermediateMints": [
+        "So11111111111111111111111111111111111111112"
+      ],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s1000-1",
+      "arm": "A1",
+      "selectedRouter": "jupiterz",
+      "routerClass": "rfq",
+      "venues": [
+        "JupiterZ"
+      ],
+      "intermediateMints": [],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s1000-1",
+      "arm": "exclude:jupiterz",
+      "selectedRouter": "metis",
+      "routerClass": "amm_aggregator",
+      "venues": [
+        "Scorch",
+        "Whirlpool",
+        "BisonFi",
+        "HumidiFi"
+      ],
+      "intermediateMints": [
+        "So11111111111111111111111111111111111111112"
+      ],
+      "partialAllocationSteps": 4
+    },
+    {
+      "setId": "s1000-1",
+      "arm": "exclude:metis",
+      "selectedRouter": "jupiterz",
+      "routerClass": "rfq",
+      "venues": [
+        "JupiterZ"
+      ],
+      "intermediateMints": [],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s1000-1",
+      "arm": "exclude:dflow",
+      "selectedRouter": "jupiterz",
+      "routerClass": "rfq",
+      "venues": [
+        "JupiterZ"
+      ],
+      "intermediateMints": [],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s1000-1",
+      "arm": "exclude:okx",
+      "selectedRouter": "jupiterz",
+      "routerClass": "rfq",
+      "venues": [
+        "JupiterZ"
+      ],
+      "intermediateMints": [],
+      "partialAllocationSteps": 0
+    },
+    {
+      "setId": "s1000-1",
+      "arm": "A2",
+      "selectedRouter": "jupiterz",
+      "routerClass": "rfq",
+      "venues": [
+        "JupiterZ"
+      ],
+      "intermediateMints": [],
+      "partialAllocationSteps": 0
+    }
+  ],
+  "sizeSensitivity": [
+    {
+      "router": "metis",
+      "bySize": [
+        {
+          "sizeUsd": 100,
+          "medianLooBps": null,
+          "n": 0
+        },
+        {
+          "sizeUsd": 1000,
+          "medianLooBps": -0.000020062822,
+          "n": 1
+        }
+      ]
+    },
+    {
+      "router": "jupiterz",
+      "bySize": [
+        {
+          "sizeUsd": 100,
+          "medianLooBps": null,
+          "n": 0
+        },
+        {
+          "sizeUsd": 1000,
+          "medianLooBps": 6.666853709913,
+          "n": 1
+        }
+      ]
+    },
+    {
+      "router": "dflow",
+      "bySize": [
+        {
+          "sizeUsd": 100,
+          "medianLooBps": null,
+          "n": 0
+        },
+        {
+          "sizeUsd": 1000,
+          "medianLooBps": -0.000120376934,
+          "n": 1
+        }
+      ]
+    },
+    {
+      "router": "okx",
+      "bySize": [
+        {
+          "sizeUsd": 100,
+          "medianLooBps": null,
+          "n": 0
+        },
+        {
+          "sizeUsd": 1000,
+          "medianLooBps": -0.000130408345,
+          "n": 1
+        }
+      ]
+    }
+  ],
+  "availability": [
+    {
+      "router": "metis",
+      "counts": {
+        "ok": 2,
+        "failed": 0,
+        "blocked": 0,
+        "exclusion_not_honoured": 0,
+        "baseline_unavailable": 0,
+        "mode_mismatch": 0
+      }
+    },
+    {
+      "router": "jupiterz",
+      "counts": {
+        "ok": 2,
+        "failed": 0,
+        "blocked": 0,
+        "exclusion_not_honoured": 0,
+        "baseline_unavailable": 0,
+        "mode_mismatch": 0
+      }
+    },
+    {
+      "router": "dflow",
+      "counts": {
+        "ok": 2,
+        "failed": 0,
+        "blocked": 0,
+        "exclusion_not_honoured": 0,
+        "baseline_unavailable": 0,
+        "mode_mismatch": 0
+      }
+    },
+    {
+      "router": "okx",
+      "counts": {
+        "ok": 2,
+        "failed": 0,
+        "blocked": 0,
+        "exclusion_not_honoured": 0,
+        "baseline_unavailable": 0,
+        "mode_mismatch": 0
+      }
+    }
+  ],
+  "evidence": {
+    "driftBps": [
+      {
+        "setId": "s100-1",
+        "value": 6.814460650901
+      },
+      {
+        "setId": "s1000-1",
+        "value": 0.000220691048
+      }
+    ],
+    "spanMs": [
+      {
+        "setId": "s100-1",
+        "value": 5894
+      },
+      {
+        "setId": "s1000-1",
+        "value": 6559
+      }
+    ],
+    "apiModes": [
+      "manual"
+    ],
+    "issues": [],
+    "seed": 20260823,
+    "requestsIssued": 12,
+    "requestBudget": 12,
+    "referencePrice": {
+      "priceUsd": 0.000001766733562,
+      "observedAt": "2026-12-15T08:04:10.108Z",
+      "provenance": [
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "fetchedAt": "2026-12-15T08:04:10.108Z",
+          "fromCache": false,
+          "bodySha256": "2d072b1970bf9178909d06fbc2f43e11a8b416473b98301af215e051507fd709"
+        }
+      ]
+    },
+    "limitations": [
+      "Quote-stage dependency only: quotes are not realized executions, and no transaction was built, signed or submitted.",
+      "An API exclusion experiment is not a router outage: it does not measure outage resilience.",
+      "Selected-router frequency in this probe is not production router market share.",
+      "Quote output is not executable capacity; fallback ratio is the quality of the replacement quote, not liquidity.",
+      "Route allocation (routePlan bps per leg) is not pool liquidity concentration; venue labels are not pools; RFQ (JupiterZ) and external aggregators (DFlow, OKX) are not AMM pools.",
+      "All arms carry the same optional parameters, so the API reports mode \"manual\"; results may differ from the default \"ultra\" mode.",
+      "Excluding JupiterZ may not remove JupiterZ liquidity embedded elsewhere; exclude-r identifies execution-path dependence, not a standalone router valuation.",
+      "Jupiter V2 /order returns no context slot: same-state comparison relies on the A1/A2 bracket only."
+    ]
+  }
+}

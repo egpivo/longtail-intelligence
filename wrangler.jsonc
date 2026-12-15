@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "longtail-exit-radar",
+  "main": "src/entry.ts",
+  "compatibility_date": "2026-12-01",
+  // Required for fetch(..., { redirect: "error" }) used by the source transport (D10).
+  // Without it every upstream fetch throws on Workers.
+  "compatibility_flags": ["fetch_redirect_error"],
+  // No routes/custom domain configured: DNS is an Owner action (docs/DEPLOYMENT.md).
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Deep links (/token/:mint, /token/:mint/research) refresh to index.html.
+    "not_found_handling": "single-page-application",
+    // API paths always reach the Worker, so unknown /api/* is JSON 404, never the SPA.
+    // D32: the human approval channel (/approvals/login, /callback, /<requestId>, /<requestId>/decision)
+    // must reach handleApprovals; without these entries the SPA fallback would answer them.
+    "run_worker_first": ["/api", "/api/*", "/mcp", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/*", "/approvals", "/approvals/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "RESEARCH_LIMITER", "class_name": "ResearchRateLimiter" },
+      // Remote MCP (D28): one instance holds MCP limits and the evidence journal.
+      { "name": "MCP_STATE", "class_name": "McpResearchState" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ResearchRateLimiter"] },
+    { "tag": "v2", "new_sqlite_classes": ["McpResearchState"] }
+  ],
+  // Owner-approved production limits (D23, 2026-12-14). Secrets are set with `wrangler secret put`, never here.
+  "vars": {
+    "RESEARCH_LIMIT_PER_CLIENT": "5",
+    "RESEARCH_LIMIT_GLOBAL": "50",
+    "RESEARCH_LIMIT_WINDOW_SEC": "3600",
+    // Remote MCP auth (D28). Not secrets: Auth0 tenant domain, API identifier and the
+    // approved MCP client ids (azp allowlist). Kept here because `wrangler deploy`
+    // overwrites dashboard vars. Empty AUTH0_DOMAIN/AUDIENCE ⇒ /mcp answers 503.
+    "AUTH0_DOMAIN": "dev-1m6vimn8hrip5klq.us.auth0.com",
+    "AUTH0_AUDIENCE": "https://longtail-exit-radar.proofmeter.workers.dev/mcp",
+    // Approved clients only: "LongTail MCP - Claude Code" (Native) and "LongTail – Claude Chat"
+    // (Regular Web, claude.ai connector, longtail.read only), "LongTail – ChatGPT" (Regular Web,
+    // ChatGPT connector, longtail.read only). Add Codex when registered.
+    "AUTH0_ALLOWED_CLIENT_IDS": "ZjR3NH1gLbp0Czf7VAjZvz80EqL8ViX8,rEkFOhfBO8JyoMqHf0eIl2fnkFgWsrh4,xHTdftEymVO5gptyYy2Q0LU3olbV9u37",
+    // D32 human approval channel (/approvals/*): "LongTail Approval (web)", an Auth0 Regular Web
+    // Application (Authorization Code, client_secret_post, RS256, callback /approvals/callback).
+    // Public client id, not a secret. It is NOT an MCP client: never add it to AUTH0_ALLOWED_CLIENT_IDS.
+    // Its secret is APPROVAL_AUTH0_CLIENT_SECRET (`wrangler secret put`); without it /approvals answers 503.
+    "APPROVAL_AUTH0_CLIENT_ID": "ssRsahSbdqFjfl5rfZnNoJbuG19nTbrV"
+  },
+  "observability": { "enabled": true }
+}

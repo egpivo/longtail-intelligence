@@ -1,0 +1,1477 @@
+{
+  "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+  "generatedAt": "2026-12-12T11:02:07.665Z",
+  "mintFacts": {
+    "value": {
+      "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+      "program": "spl-token-2022",
+      "decimals": 6,
+      "supplyRaw": "999682114820265",
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "extensions": [
+        "metadataPointer",
+        "tokenMetadata"
+      ],
+      "slot": 480581158
+    },
+    "level": "rpc_observation",
+    "provenance": [
+      {
+        "source": "solana_rpc",
+        "requestUrl": "https://api.mainnet-beta.solana.com/<redacted>",
+        "fetchedAt": "2026-12-12T11:02:01.709Z",
+        "fromCache": false,
+        "bodySha256": "a35ee75a6fda140b6a7e7c1a471e3b62b2d76e12ef1113b6d56b7f102f640422",
+        "sourceTimestamp": "slot 480581158"
+      }
+    ],
+    "caveats": []
+  },
+  "token": {
+    "value": {
+      "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+      "name": "パンチ",
+      "symbol": "Punch",
+      "decimals": 6,
+      "priceUsd": 0.002539287333,
+      "totalReserveUsd": 320394.75155007566,
+      "volumeUsdH24": 11180514.8706898,
+      "coingeckoCoinId": "punch-2"
+    },
+    "level": "aggregator_report",
+    "provenance": [
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+        "fetchedAt": "2026-12-12T11:02:01.898Z",
+        "fromCache": false,
+        "bodySha256": "a0420cfdf81c47a9b9646bb041c4b4f91c7ae1a5168764dcf2e91bb91b6ce6b0"
+      }
+    ],
+    "caveats": [
+      "CoinGecko onchain aggregator report; not a chain observation."
+    ]
+  },
+  "tokenInfo": {
+    "value": {
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown",
+      "gtVerified": true,
+      "gtScore": 89.0909090909091
+    },
+    "level": "aggregator_report",
+    "provenance": [
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/info",
+        "fetchedAt": "2026-12-12T11:02:01.925Z",
+        "fromCache": false,
+        "bodySha256": "4ce1d3d2435a2d89a7c841b3234c362dd2d191fce5a17b669db717d7ffd5a1e1"
+      }
+    ],
+    "caveats": [
+      "CoinGecko onchain aggregator report; not a chain observation."
+    ]
+  },
+  "pools": {
+    "value": {
+      "rows": [
+        {
+          "poolId": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+          "name": "Punch / SOL",
+          "dex": "pumpswap",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "So11111111111111111111111111111111111111112",
+          "reserveUsd": 348852.5006,
+          "volumeUsd": {
+            "h1": 29930.6838189388,
+            "h6": 438646.481251643,
+            "h24": 7141225.87958526
+          },
+          "createdAt": "2026-02-05T09:01:05Z",
+          "baseTokenPriceUsd": 0.002539287333,
+          "turnoverH24": 20.470616857562693
+        },
+        {
+          "poolId": "AaCGocTxrRjqqRPsncCAYBGZJPS2faqsJzdpDizFufss",
+          "name": "Punch / SOL",
+          "dex": "meteora",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "So11111111111111111111111111111111111111112",
+          "reserveUsd": 69540.6261,
+          "volumeUsd": {
+            "h1": 12802.9191167834,
+            "h6": 166812.14112795,
+            "h24": 2417062.13586617
+          },
+          "createdAt": "2026-02-19T17:18:55Z",
+          "baseTokenPriceUsd": 0.002561311477,
+          "turnoverH24": 34.75755499224891
+        },
+        {
+          "poolId": "HNPsPeDXAPN5keviUiJjzpGfATPNZb5PKpxtg1ex6kLp",
+          "name": "Punch / SOL",
+          "dex": "meteora",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "So11111111111111111111111111111111111111112",
+          "reserveUsd": 92712.2558,
+          "volumeUsd": {
+            "h1": 6224.9349454752,
+            "h6": 90713.7727706232,
+            "h24": 972422.585395125
+          },
+          "createdAt": "2026-02-14T11:42:00Z",
+          "baseTokenPriceUsd": 0.00255113178,
+          "turnoverH24": 10.488608836062049
+        },
+        {
+          "poolId": "EbG7918F31k9B9XNsGhbidtf6z39yHr1PTgK7jS8m9n8",
+          "name": "Punch / SOL",
+          "dex": "meteora-dlmm-pro",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "So11111111111111111111111111111111111111112",
+          "reserveUsd": 6640.7819,
+          "volumeUsd": {
+            "h1": 326.030123894,
+            "h6": 4285.9058103281,
+            "h24": 62866.4714179209
+          },
+          "createdAt": "2026-12-11T08:15:38Z",
+          "baseTokenPriceUsd": 0.002567384827,
+          "turnoverH24": 9.466727316842148
+        },
+        {
+          "poolId": "Ea3MBMvz8zDCRh4C91SHSDgx9SbLskpqkEdYtbuw1YQy",
+          "name": "Punch / USDC",
+          "dex": "meteora",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "reserveUsd": 721.5566,
+          "volumeUsd": {
+            "h1": 2.3442788399,
+            "h6": 63.1592311207,
+            "h24": 214819.009388419
+          },
+          "createdAt": "2026-12-11T09:34:35Z",
+          "baseTokenPriceUsd": 0.002547566213,
+          "turnoverH24": 297.7160896157266
+        },
+        {
+          "poolId": "4uxJtZmgaeWqbe9x12iQTTncxiygZdm2B7UqQ77B2G8Q",
+          "name": "Punch / USDC",
+          "dex": "meteora-dlmm-pro",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "reserveUsd": 2126.4932,
+          "volumeUsd": {
+            "h1": 774.1138286313,
+            "h6": 2980.2619999416,
+            "h24": 26158.8006727736
+          },
+          "createdAt": "2026-12-11T09:23:06Z",
+          "baseTokenPriceUsd": 0.002563099989,
+          "turnoverH24": 12.30137988345018
+        },
+        {
+          "poolId": "6rWfipSxtzP4RBpyd9fKyD9nyhV6tHHnkT1ih6LtR8E8",
+          "name": "Osaru / Punch",
+          "dex": "pump-fun",
+          "baseMint": "4jPC3Fthb3kFU2LWtDkrmrJRM1veicLMviQGr3sRpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 41328.5932,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 1191.6903526685
+          },
+          "createdAt": "2026-11-09T17:27:55Z",
+          "baseTokenPriceUsd": 0.00005150919,
+          "turnoverH24": 0.028834524971648443
+        },
+        {
+          "poolId": "6Z3kSSS95bHq1iCaZ8tPmMTFFkKerrMowBzwqXQQehtv",
+          "name": "BabyPunch / Punch",
+          "dex": "pump-fun",
+          "baseMint": "3ynxKf8NbB8K4tsxYKRtuSoNu1RgxTTZvqEpKSVapump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 802.4042,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0.9819663151,
+            "h24": 54276.0445305494
+          },
+          "createdAt": "2026-12-11T15:41:18Z",
+          "baseTokenPriceUsd": 0.000001007564754,
+          "turnoverH24": 67.64177521821222
+        },
+        {
+          "poolId": "6mekTVu9PLhpQm8Pmc2Gtu7f8rSLG1vju5g88Vrgurj3",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "Diu3CBaYiUva7hPWjSA9cPTZ9h2jH831W8dfp5Xvpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 37984.3804,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 990.4548391248
+          },
+          "createdAt": "2026-11-13T08:10:16Z",
+          "baseTokenPriceUsd": 0.00004730779804,
+          "turnoverH24": 0.02607531908365155
+        },
+        {
+          "poolId": "AiK9nxXWRzgcoYQksrtycSKzUyS4o7q2UwNY2W7CEAVv",
+          "name": "Punch / SOL",
+          "dex": "meteora",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "So11111111111111111111111111111111111111112",
+          "reserveUsd": 1457.7637,
+          "volumeUsd": {
+            "h1": 20.4410487539,
+            "h6": 496.6504720497,
+            "h24": 24723.8622168694
+          },
+          "createdAt": "2026-02-14T21:38:29Z",
+          "baseTokenPriceUsd": 0.002540489402,
+          "turnoverH24": 16.960130243927324
+        },
+        {
+          "poolId": "3QC3yDvJsFVML67xBrAMEcEBChZxMC4td92Xymy6Ciaq",
+          "name": "Osaru / Punch",
+          "dex": "pump-fun",
+          "baseMint": "BYpn9PBCHNrrN6Nzc2FXk9zknUXuj4SzxUBkLWDDpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 40143.9981,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 796.4742980754
+          },
+          "createdAt": "2026-11-09T17:30:10Z",
+          "baseTokenPriceUsd": 0.00004896512683,
+          "turnoverH24": 0.019840432836095618
+        },
+        {
+          "poolId": "CUoXN4qEVy8V7bwe7rXXjmHDLJ6mWXtUJNURzYnBNkAT",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "BdBW69SXtWg1UpUhfEQD4jyo4ZsLjehH1D1jy1n2pump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 36289.561,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 614.0960230344
+          },
+          "createdAt": "2026-11-10T10:26:29Z",
+          "baseTokenPriceUsd": 0.00004372881109,
+          "turnoverH24": 0.016922112202856353
+        },
+        {
+          "poolId": "AupuzkJZJP39h5rVDvpSv5BBdt7hoEp7Ps7j6ZSj4P8n",
+          "name": "BabyPunch / Punch",
+          "dex": "pump-fun",
+          "baseMint": "DCGxpSgjGp16Y3hQnZ5UV3Hjg48P6vKkMyqytTRmpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 45743.2246,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 485.35396028
+          },
+          "createdAt": "2026-11-09T17:24:18Z",
+          "baseTokenPriceUsd": 0.00005683895211,
+          "turnoverH24": 0.010610401092711772
+        },
+        {
+          "poolId": "C3oN42wazifLcFU2DJ6FJHjffJqWxkB98iFhATTZo3HS",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "8qqb1egakyphh7KZRWePicT9oMVWuZoQTbWxrpkWpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 30808.7329,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 613.0936391523
+          },
+          "createdAt": "2026-11-13T08:20:03Z",
+          "baseTokenPriceUsd": 0.0000380769582,
+          "turnoverH24": 0.019899995275440233
+        },
+        {
+          "poolId": "7AGFcunp2qnwq6UgePJGpAFtLU4BCBpmkXbs7Pu5Xbiu",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "FnhenAReuVpH1pCH1oGiKPt5zvam87GtaNHTnWg3pump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 33922.6747,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 542.6725621447
+          },
+          "createdAt": "2026-11-11T11:04:04Z",
+          "baseTokenPriceUsd": 0.00004232834931,
+          "turnoverH24": 0.01599734003712567
+        },
+        {
+          "poolId": "EQrvUfKL2mc1V9KaTWhq1xoDpt2bQ8Yd5f53mUmWW1s8",
+          "name": "サル桶 / Punch",
+          "dex": "pump-fun",
+          "baseMint": "6sPcK9o7j6eSp62Mazq9UGEKggqcw3H2aT9pVeKfpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 20803.8578,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 839.0747527765
+          },
+          "createdAt": "2026-10-21T09:36:01Z",
+          "baseTokenPriceUsd": 0.00002531223486,
+          "turnoverH24": 0.04033265180155672
+        },
+        {
+          "poolId": "FdSQsKngyqXeWG7PhYETsWRTeyrcJcuqTjRasXXWyzV1",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "3X8xs9PetUmX3JRCSbB2wYqXZG3v3ozCSe9HLWFTpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 16482.0799,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 1043.6632230143
+          },
+          "createdAt": "2026-11-13T11:28:40Z",
+          "baseTokenPriceUsd": 0.00002055362868,
+          "turnoverH24": 0.06332108746871806
+        },
+        {
+          "poolId": "9zW4bnTTMi6HVQRyNiy3wxB66zKsCHHpHTkM7E6S6iwW",
+          "name": "KOJI / Punch",
+          "dex": "pump-fun",
+          "baseMint": "ErKRkoqjBFUty6PU166MJBUcGgBtuPhn2EimnamSpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 716.6013,
+          "volumeUsd": {
+            "h1": 4.1612488824,
+            "h6": 4.1696195095,
+            "h24": 19341.880231851
+          },
+          "createdAt": "2026-12-11T11:27:57Z",
+          "baseTokenPriceUsd": 9.028508288e-7,
+          "turnoverH24": 26.991131933267493
+        },
+        {
+          "poolId": "4Rukc4nZytZhSQxfAST4SxFafvGrjfvXYDgHiTEoRtVP",
+          "name": "Osaru / Punch",
+          "dex": "pump-fun",
+          "baseMint": "J7gsnqoD8nB7ekDFTtZtzBHwz1dp5CHoyjZGYNLLpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 33869.1853,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 400.5639854395
+          },
+          "createdAt": "2026-11-12T04:40:37Z",
+          "baseTokenPriceUsd": 0.00004221805963,
+          "turnoverH24": 0.0118267971872208
+        },
+        {
+          "poolId": "8KsPvUt8xDyREc9aSZJa6k2ZfuVEpyAyAyw4e4cFn2Zz",
+          "name": "桜 / Punch",
+          "dex": "pump-fun",
+          "baseMint": "HfVBEnFUrWWceAH5aLwdbrjhSmTqzpD95C53o8rrpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 32590.2233,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 376.0442503205
+          },
+          "createdAt": "2026-11-09T17:52:52Z",
+          "baseTokenPriceUsd": 0.00004063112285,
+          "turnoverH24": 0.011538560103099999
+        },
+        {
+          "poolId": "94ZRPf36q1gc42cwJvn7ePmThrWnQaHG5CgLaMYimmiy",
+          "name": "PUNCH / Punch",
+          "dex": "pump-fun",
+          "baseMint": "9VRPYw8urTUcMR35PdiEA5xytswofKTEm8Vtr43MTu1o",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1210.6259,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 10055.3739178663
+          },
+          "createdAt": "2026-12-11T22:44:44Z",
+          "baseTokenPriceUsd": 0.000001514446736,
+          "turnoverH24": 8.30592994736549
+        },
+        {
+          "poolId": "FbEkPm8arwPxCLJGQ5coGpAQQSaLZs4rG5yR5nATpz9S",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "6A7wRDf4SFppmd481qCXBEUrdMitdaPR9xkv4vXLpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 27455.1143,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 417.0891722772
+          },
+          "createdAt": "2026-11-13T08:09:00Z",
+          "baseTokenPriceUsd": 0.00003330161947,
+          "turnoverH24": 0.015191674954243407
+        },
+        {
+          "poolId": "3fhsVN5TYiwShbzuiFwU91k3xHano3dtgUhqG33z6wfo",
+          "name": "BabyPunch / Punch",
+          "dex": "pump-fun",
+          "baseMint": "AukYy91qkHyXAwZYjp7FGHN9Vr6W6v5WM6uJwkKkpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 38099.3597,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 298.0290764193
+          },
+          "createdAt": "2026-11-09T17:38:53Z",
+          "baseTokenPriceUsd": 0.00004732728555,
+          "turnoverH24": 0.007822416932096106
+        },
+        {
+          "poolId": "F8yXgXkAeAE45o3RmakBb3UbjZVkZT3E3TicGy3NnRtv",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "8KXrSjNiV6EoBn3jwWecBa91waErK6evvXyytyrLpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 34192.3694,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 315.910239632
+          },
+          "createdAt": "2026-11-11T11:03:25Z",
+          "baseTokenPriceUsd": 0.00004265671437,
+          "turnoverH24": 0.009239202932570096
+        },
+        {
+          "poolId": "HvhZaJHtgieBMtJVWbeF4PE1XWf1AciT9kc4nnU5FX8n",
+          "name": "CUDDLE / Punch",
+          "dex": "pump-fun",
+          "baseMint": "6MajZcZSjzaSuFvNvgamZbWSkYRt1T8NmDP5Ef2Cpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1322.518,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 7519.1848055644
+          },
+          "createdAt": "2026-12-11T15:24:40Z",
+          "baseTokenPriceUsd": 0.000001623237338,
+          "turnoverH24": 5.685506590885266
+        },
+        {
+          "poolId": "2dQiTypKMZEb7WBixgu1vYHm54icC3gfp4E4EMFL7aUH",
+          "name": "balantidiasis / Punch",
+          "dex": "pump-fun",
+          "baseMint": "5J3eaB8APJdt9cX6z1qFyapgkMqFb5vvxUM23J61pump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 985.3765,
+          "volumeUsd": {
+            "h1": 41.5795498891,
+            "h6": 237.4119693004,
+            "h24": 9476.6457448007
+          },
+          "createdAt": "2026-12-11T08:38:16Z",
+          "baseTokenPriceUsd": 0.000001279890122,
+          "turnoverH24": 9.617284098819791
+        },
+        {
+          "poolId": "61Ahck2NwTwQMNPjR2xz5oyUAhE2e5pjcotTSnQExjtg",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "EnMwxx54cBqGrNP587Sdm9GEkrWCLnrMp3JxEX6spump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 20692.4349,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 433.0398152994
+          },
+          "createdAt": "2026-11-13T08:18:26Z",
+          "baseTokenPriceUsd": 0.00002561575566,
+          "turnoverH24": 0.02092744606384626
+        },
+        {
+          "poolId": "GZUNVcz2uCmcSUE6Zp7TbMwd9SPMvojWgQjFMWDavSLi",
+          "name": "HEART / Punch",
+          "dex": "pump-fun",
+          "baseMint": "5tErL1XSpeFUMdPtEwwMnmRU4fEDFCSoyNNq9UjEE9Hw",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1257.8334,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 7086.3931110054
+          },
+          "createdAt": "2026-12-11T22:50:14Z",
+          "baseTokenPriceUsd": 0.000001562638953,
+          "turnoverH24": 5.633808985359588
+        },
+        {
+          "poolId": "GHpQfzM6PuuxuWyLckhQrUAFJv9rcrVPZhwgXaZoqM8V",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "4oJd4xwBjAjqQ6uKf6veq4ZZxKbREA8SoqEwgzKSpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 11129.0779,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 765.7931281678
+          },
+          "createdAt": "2026-11-13T08:40:05Z",
+          "baseTokenPriceUsd": 0.00001421978084,
+          "turnoverH24": 0.06881011482252271
+        },
+        {
+          "poolId": "F29LF7XmCC5Jsx9i6jWcrxeBMcyEE6FNPSm4bqzuGvj8",
+          "name": "RIPPUNCH / Punch",
+          "dex": "pump-fun",
+          "baseMint": "2y3ijsgk9GHnYegQr4VebwmM7dAcg9yNuvJBLaCBpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 925.752,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 8499.9525929657
+          },
+          "createdAt": "2026-12-11T08:33:31Z",
+          "baseTokenPriceUsd": 0.000001161956337,
+          "turnoverH24": 9.181673485950556
+        },
+        {
+          "poolId": "J5Dbr8prZE9RNF35coW9wZWD7aPJRh2GtZoZVxN9fWXw",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "4G51ZpazD8y4tXmPcSHg1M7BNJjp9HuCSr8depLQy94V",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 26189.0743,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 291.8133520587
+          },
+          "createdAt": "2026-11-11T11:02:42Z",
+          "baseTokenPriceUsd": 0.00003190809118,
+          "turnoverH24": 0.011142560776143966
+        },
+        {
+          "poolId": "2Km4sgbF7cfFMoConw9yvXxgPbdqSUcdjQnxiLPzqVzE",
+          "name": "KICK / Punch",
+          "dex": "pump-fun",
+          "baseMint": "8Us73xdhaDvrjb1y8cxcgQd87Awb7394R4tzSem1pump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 31041.0086,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 234.5954863339
+          },
+          "createdAt": "2026-11-11T01:09:11Z",
+          "baseTokenPriceUsd": 0.00003868775571,
+          "turnoverH24": 0.0075575987029590265
+        },
+        {
+          "poolId": "2udRFYaTgjHcbQoGoycECNpE1pJmL35N1JBTpUzssxjE",
+          "name": "BabyPunch / Punch",
+          "dex": "pump-fun",
+          "baseMint": "Bi287w7vb7Xvr8eBRRFSu9ZjT1ZMbqb22AjpAhqrpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 30400.8646,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 234.4064838385
+          },
+          "createdAt": "2026-11-09T17:37:39Z",
+          "baseTokenPriceUsd": 0.00003739987648,
+          "turnoverH24": 0.007710520306665884
+        },
+        {
+          "poolId": "AZJyx1JcHnnQXTPnJpLZR8Js6PphVbhaF95tBHLBV71",
+          "name": "Osaru / Punch",
+          "dex": "pump-fun",
+          "baseMint": "BcuZ5f46QyVm1KPPuLkJyt5v3MXSYZFR8kAsYrYipump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 36481.2551,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 193.8406095959
+          },
+          "createdAt": "2026-11-10T10:15:16Z",
+          "baseTokenPriceUsd": 0.00004532710276,
+          "turnoverH24": 0.005313430392253691
+        },
+        {
+          "poolId": "9eKDtwjbDznffWqEYtGfqiRevyUsnyYenfStjAxHtJc2",
+          "name": "Osaru / Punch",
+          "dex": "pump-fun",
+          "baseMint": "Bd8ahkM9P4pf6hijjAzovW6vx1twhncJAMM8sgokpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 27482.4177,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 232.0016880985
+          },
+          "createdAt": "2026-11-10T10:19:21Z",
+          "baseTokenPriceUsd": 0.00003345999644,
+          "turnoverH24": 0.008441822354606741
+        },
+        {
+          "poolId": "76iJ8py4JpNX11AW5bHvcuktnAHWASxnryd5M67mm1Z2",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "4drN1LZsWBWVrRSryigCdpRDc8wfnCHvgxj1YzCkpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 16332.8558,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 383.9006129208
+          },
+          "createdAt": "2026-11-13T16:17:59Z",
+          "baseTokenPriceUsd": 0.00002033449264,
+          "turnoverH24": 0.023504806362203968
+        },
+        {
+          "poolId": "CaGyuHfJiKDyrGzhXzcSz8ETJukPPtBsiayRRK2fHsxy",
+          "name": "kick / Punch",
+          "dex": "pump-fun",
+          "baseMint": "5NU51TMicYfnzGJtSgM3B7KpeSH616ZSNiDEmWZzpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 24235.7634,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 242.6479259469
+          },
+          "createdAt": "2026-11-20T21:34:08Z",
+          "baseTokenPriceUsd": 0.00002947728144,
+          "turnoverH24": 0.010011977833836255
+        },
+        {
+          "poolId": "Bs7zyMMDHmMABD6pu9L1JYnxyJGehScx2DVXcurYgYM4",
+          "name": "Osaru / Punch",
+          "dex": "pump-fun",
+          "baseMint": "Bd8BLvvBTveh5aeymDTb36K8GVoxqEna3TcpYzoepump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 29258.6296,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 200.7340603821
+          },
+          "createdAt": "2026-11-10T10:17:55Z",
+          "baseTokenPriceUsd": 0.00003566055817,
+          "turnoverH24": 0.00686067881942427
+        },
+        {
+          "poolId": "DsM7Lb4xHgnFtpYehEqxXyJvXbCu2YmCjNwUbiLWBxyA",
+          "name": "Earth / Punch",
+          "dex": "pump-fun",
+          "baseMint": "9cjFYJwnSv4X8SEMjiZuRTzEHHvWXVLc8gTAeY21pump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 27147.4218,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 202.5265100723
+          },
+          "createdAt": "2026-11-23T17:30:02Z",
+          "baseTokenPriceUsd": 0.00003304629758,
+          "turnoverH24": 0.007460248400910763
+        },
+        {
+          "poolId": "G9WCPevyZsCXz2mDPXo34ujTTFxNWkHbaV9CirdghDw",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "B9yPMhSPeLKGNmQWsQcLXwTvhmjXdYoVhLGFzy3Qpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 28306.5238,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 193.9309723442
+          },
+          "createdAt": "2026-11-13T08:06:53Z",
+          "baseTokenPriceUsd": 0.00003449810998,
+          "turnoverH24": 0.006851105198025058
+        },
+        {
+          "poolId": "HfLNBh1F2VK9ohq2MHDwVPkpffMdKL1UyW6RjNvyS2X1",
+          "name": "Osaru / Punch",
+          "dex": "pump-fun",
+          "baseMint": "EBck9jRHCLyG3CKE3tBc58YWaNteavb4Q7f6T1Hypump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 27080.4113,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 190.7466303958
+          },
+          "createdAt": "2026-11-12T03:16:30Z",
+          "baseTokenPriceUsd": 0.00003326329491,
+          "turnoverH24": 0.0070437124563097015
+        },
+        {
+          "poolId": "Aof6qGTmaPVAUnrL9gcyGY5MNX4QPo7Wv4zPnt91KcFm",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "717Jk3fWiNP9d3KsA7FrSUPbnkUH5XuCR7FRVFxApump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 26426.9355,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 195.2755455227
+          },
+          "createdAt": "2026-11-13T08:18:49Z",
+          "baseTokenPriceUsd": 0.00003221305491,
+          "turnoverH24": 0.007389261820489932
+        },
+        {
+          "poolId": "A5v2PptCBqFdyuru81idKCcSHr8sz6gXPzPVLzt25Qi6",
+          "name": "Punch / USDC",
+          "dex": "meteora",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "reserveUsd": 1316.0759,
+          "volumeUsd": {
+            "h1": 123.2678935154,
+            "h6": 1422.5028895202,
+            "h24": 3477.435283565
+          },
+          "createdAt": "2026-02-21T22:53:51Z",
+          "baseTokenPriceUsd": 0.002589817991,
+          "turnoverH24": 2.642275634380206
+        },
+        {
+          "poolId": "3tcetVVTPpL4sqJHSMati5h1pxvXYehj1oEgtQJrMaFx",
+          "name": "pain / Punch",
+          "dex": "pump-fun",
+          "baseMint": "MuDKfZW4rxKUe6x5wCgsb3gyuGCeEqCgK19JDU9pump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1338.8533,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 3392.2156685714
+          },
+          "createdAt": "2026-12-11T12:55:32Z",
+          "baseTokenPriceUsd": 0.00000167125556,
+          "turnoverH24": 2.533672410988866
+        },
+        {
+          "poolId": "9nSZXjzvZawTgm2YbSxzhF6oh8Vz3HSkZTBKCPEkiXiN",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "FinccVMEparEDvihrZ5wfwXfrX96LiF196weHHbipump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 25032.283,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 178.5732111539
+          },
+          "createdAt": "2026-11-13T08:04:52Z",
+          "baseTokenPriceUsd": 0.00003047902226,
+          "turnoverH24": 0.007133716535319611
+        },
+        {
+          "poolId": "Bpxbnbv89wEJpRCFKuLEpEPfLZeC8wHJ4736PoycK9VA",
+          "name": "HEART / Punch",
+          "dex": "pump-fun",
+          "baseMint": "GKTHZwrmFFFdMmLFVQhi2TBKQHUbLQHpJoV7EqRbpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1559.7927,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 2705.6854568837
+          },
+          "createdAt": "2026-12-11T22:45:00Z",
+          "baseTokenPriceUsd": 0.000001936947662,
+          "turnoverH24": 1.7346442619482065
+        },
+        {
+          "poolId": "9Tgmdw1ecaefV2mCEDH321piv9x2Fvk95cvi4dVSe8WR",
+          "name": "サクラ / Punch",
+          "dex": "pump-fun",
+          "baseMint": "DCqnnPuurNXqNDv5jfJud1vcwws7Z5JWcEGzpQ6spump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 8979.5563,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 451.4680968542
+          },
+          "createdAt": "2026-11-13T08:42:18Z",
+          "baseTokenPriceUsd": 0.00001076573105,
+          "turnoverH24": 0.05027732794037941
+        },
+        {
+          "poolId": "6zzKaPBNFJP83unpHyE2CxA3GjiEBiZHF9uZmcdYGsEq",
+          "name": "DJUNGEL / Punch",
+          "dex": "pump-fun",
+          "baseMint": "AsN42A1ZhB8dsa8PvvSkMayddoNM8474kwPpPuzppump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1086.99,
+          "volumeUsd": {
+            "h1": 8.5362440786,
+            "h6": 71.5078045374,
+            "h24": 3665.1319287829
+          },
+          "createdAt": "2026-12-11T09:49:54Z",
+          "baseTokenPriceUsd": 0.000001700605527,
+          "turnoverH24": 3.371817522500575
+        },
+        {
+          "poolId": "7TE9PpDjoggdJTt8K8y1GvxtWsx5AUBeD1sLygNeRBZM",
+          "name": "Punch / SOL",
+          "dex": "meteora-dlmm-pro",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "So11111111111111111111111111111111111111112",
+          "reserveUsd": 419.5822,
+          "volumeUsd": {
+            "h1": 34.0057215114,
+            "h6": 350.5918733726,
+            "h24": 9333.226892054
+          },
+          "createdAt": "2026-12-11T11:07:56Z",
+          "baseTokenPriceUsd": 0.002575722612,
+          "turnoverH24": 22.244096370279767
+        },
+        {
+          "poolId": "8P7Zhjb6SYWt5EX5pGLxJTdn2iiCCC9XvsCRs3344Gaz",
+          "name": "Punch / SOL",
+          "dex": "raydium-clmm",
+          "baseMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "quoteMint": "So11111111111111111111111111111111111111112",
+          "reserveUsd": 288.5525,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 11703.0643172911
+          },
+          "createdAt": "2026-02-27T05:26:00Z",
+          "baseTokenPriceUsd": 0.002787020338,
+          "turnoverH24": 40.55783372970638
+        },
+        {
+          "poolId": "APeGaqziZ4dvGe2Mwtbb1PPGLcb5boNmTfYL7g2gAjvs",
+          "name": "OSARU / Punch",
+          "dex": "pump-fun",
+          "baseMint": "EcvzFNWv27EWrRswkb8att7NvW2CGY9F8pvQ7ESmpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 45458.2928,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 72.119153845
+          },
+          "createdAt": "2026-11-09T17:28:49Z",
+          "baseTokenPriceUsd": 0.00005635877648,
+          "turnoverH24": 0.0015864905917672297
+        },
+        {
+          "poolId": "6SeUqBcGm69uuT9Nrsi68aHetVgxqftnC7LF4zqgxT9J",
+          "name": "pain / Punch",
+          "dex": "pump-fun",
+          "baseMint": "DsQB916Lb975SiSERarBnmJUWswL7m8kXa7Zrm5Jpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1422.333,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 2287.4954282322
+          },
+          "createdAt": "2026-12-11T12:57:38Z",
+          "baseTokenPriceUsd": 0.000001775355467,
+          "turnoverH24": 1.6082699538238936
+        },
+        {
+          "poolId": "2TqyA3v3CLD5yffaBFZUoCrH8S7MjdNjxCy91aTzoJdi",
+          "name": "namidanuki / Punch",
+          "dex": "pump-fun",
+          "baseMint": "6prNhwnpBjBX3AufgvdbewvLzeAuAhcpYkKW85ZHpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1399.8885,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 2096.5314832428
+          },
+          "createdAt": "2026-12-11T12:25:04Z",
+          "baseTokenPriceUsd": 0.00000170674553,
+          "turnoverH24": 1.4976417644996725
+        },
+        {
+          "poolId": "HwqqwSU2vmSmsRMLCWguHs1ps9PCpLyqYSpky1y6FesN",
+          "name": "PFP / Punch",
+          "dex": "pump-fun",
+          "baseMint": "4w392qXm5q9D3JnkDvZrftWd7MYxZprvkznfk57Ypump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 12919.134,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 225.0904407931
+          },
+          "createdAt": "2026-12-09T07:52:40Z",
+          "baseTokenPriceUsd": 0.00001598553451,
+          "turnoverH24": 0.017423028570885634
+        },
+        {
+          "poolId": "3B5UVZYgFdNFTmyCiuvdNkrNYovTZHBQfFhSCMnL2Z87",
+          "name": "1PUNCH / Punch",
+          "dex": "meteora-dbc",
+          "baseMint": "3omosUUFTtrqww3bdttw6o7dYCHKNTAZD1uzKsVcsJ1P",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1331.8058,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 3.7418009277,
+            "h24": 2088.303219882
+          },
+          "createdAt": "2026-12-11T17:35:24Z",
+          "baseTokenPriceUsd": 1327.5593408454,
+          "turnoverH24": 1.5680238214024897
+        },
+        {
+          "poolId": "HytCJCPMqCrF32FPYiy6zqz7V44815RMRWgAPSNDDQ6s",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "8hz49BUo4prxNE7x3ooFjpZJps8195jGPh94LUCfpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 11612.7806,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 223.395831964
+          },
+          "createdAt": "2026-11-13T08:36:00Z",
+          "baseTokenPriceUsd": 0.00001413837621,
+          "turnoverH24": 0.019237066440745465
+        },
+        {
+          "poolId": "4jNw9Psj1xnUf2gt2tig9i6kTN57ATsxHgHWXSe5SwbT",
+          "name": "Djungelskog / Punch",
+          "dex": "pump-fun",
+          "baseMint": "T4Zdsj3uASjBYTkF5XxJRnU2VRytAL594UXEFn9pump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 12555.2097,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 200.6345072117
+          },
+          "createdAt": "2026-11-13T08:53:05Z",
+          "baseTokenPriceUsd": 0.00001527804719,
+          "turnoverH24": 0.01598017970274921
+        },
+        {
+          "poolId": "9yxiWQvAsXBwAqSPb6E8fn5T2Z9p1xPmPaEom24hok2Q",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "WBEHzLWXPHgWyEPnBc8mBUkdNjs3Y9QggfwWpFkpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 1247.0101,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 1974.780015363
+          },
+          "createdAt": "2026-12-11T15:45:10Z",
+          "baseTokenPriceUsd": 0.000001529845911,
+          "turnoverH24": 1.5836118852309216
+        },
+        {
+          "poolId": "9M4Vq7tuFhPgZH6zE9rz8bm4L7ENY2YxcFboxMPoaVxQ",
+          "name": "Sakura / Punch",
+          "dex": "pump-fun",
+          "baseMint": "AtWhFWCf62D2wsoE3ML8gYxZipLKv4Ba2fMFjnsMpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 971.4547,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 2525.8199765224
+          },
+          "createdAt": "2026-12-11T10:18:11Z",
+          "baseTokenPriceUsd": 0.000001198995607,
+          "turnoverH24": 2.6000388659629725
+        },
+        {
+          "poolId": "EUv1a2eK5aDNiv6wkXVNEa9K43sfER8ScsWT9DoML3f7",
+          "name": "Punchmas / Punch",
+          "dex": "pump-fun",
+          "baseMint": "8FVV9KUW1nojbmnde9yjgakTyn4bacHTwXGcVbqxpump",
+          "quoteMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "reserveUsd": 955.8721,
+          "volumeUsd": {
+            "h1": 0,
+            "h6": 0,
+            "h24": 2552.7518703044
+          },
+          "createdAt": "2026-12-11T19:54:54Z",
+          "baseTokenPriceUsd": 0.000001202915224,
+          "turnoverH24": 2.670599832660039
+        }
+      ],
+      "pagesFetched": 3,
+      "truncated": true
+    },
+    "level": "aggregator_report",
+    "provenance": [
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=1",
+        "fetchedAt": "2026-12-12T11:02:02.148Z",
+        "fromCache": false,
+        "bodySha256": "8b04e4caddec4cdefee8ac8106d9b70c682134c56464fa0f9c8b951a61e1421a"
+      },
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=2",
+        "fetchedAt": "2026-12-12T11:02:02.572Z",
+        "fromCache": false,
+        "bodySha256": "46e627faf0ca3fbf244b4850e896f77323f72b479e524d0c4f507edd72240e0b"
+      },
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=3",
+        "fetchedAt": "2026-12-12T11:02:02.931Z",
+        "fromCache": false,
+        "bodySha256": "032e8efa1b730c87d6c504b066df1f6e3051691ab95712518cafcdf364aa2230"
+      }
+    ],
+    "caveats": [
+      "CoinGecko onchain aggregator report; not a chain observation.",
+      "Pool list truncated at 3 pages; more pools may exist.",
+      "reserve_in_usd is the whole pool's reported TVL (both sides), not this token's side."
+    ]
+  },
+  "concentration": {
+    "tvl": {
+      "value": {
+        "basis": "tvl",
+        "inputPoolCount": 60,
+        "includedPoolCount": 60,
+        "excludedPoolCount": 0,
+        "duplicatePoolCount": 0,
+        "duplicatePoolIds": [],
+        "total": 1491086.5853000004,
+        "top1Share": 0.2339585802992201,
+        "hhi": 0.07416327414509168,
+        "effectivePools": 13.483762839860848,
+        "label": "TVL-weighted concentration: where reported pool reserves (marked capital) sit. Not executable depth."
+      },
+      "level": "derived",
+      "provenance": [
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=1",
+          "fetchedAt": "2026-12-12T11:02:02.148Z",
+          "fromCache": false,
+          "bodySha256": "8b04e4caddec4cdefee8ac8106d9b70c682134c56464fa0f9c8b951a61e1421a"
+        },
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=2",
+          "fetchedAt": "2026-12-12T11:02:02.572Z",
+          "fromCache": false,
+          "bodySha256": "46e627faf0ca3fbf244b4850e896f77323f72b479e524d0c4f507edd72240e0b"
+        },
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=3",
+          "fetchedAt": "2026-12-12T11:02:02.931Z",
+          "fromCache": false,
+          "bodySha256": "032e8efa1b730c87d6c504b066df1f6e3051691ab95712518cafcdf364aa2230"
+        }
+      ],
+      "caveats": [
+        "TVL-weighted concentration: where reported pool reserves (marked capital) sit. Not executable depth."
+      ]
+    },
+    "volumeH24": {
+      "value": {
+        "basis": "volume",
+        "inputPoolCount": 60,
+        "includedPoolCount": 60,
+        "excludedPoolCount": 0,
+        "duplicatePoolCount": 0,
+        "duplicatePoolIds": [],
+        "total": 11037607.405454995,
+        "top1Share": 0.6469903863454982,
+        "hhi": 0.4747670963079636,
+        "effectivePools": 2.1062959244154054,
+        "label": "Volume-weighted concentration (24h activity): where trading happened. Not executable depth."
+      },
+      "level": "derived",
+      "provenance": [
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=1",
+          "fetchedAt": "2026-12-12T11:02:02.148Z",
+          "fromCache": false,
+          "bodySha256": "8b04e4caddec4cdefee8ac8106d9b70c682134c56464fa0f9c8b951a61e1421a"
+        },
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=2",
+          "fetchedAt": "2026-12-12T11:02:02.572Z",
+          "fromCache": false,
+          "bodySha256": "46e627faf0ca3fbf244b4850e896f77323f72b479e524d0c4f507edd72240e0b"
+        },
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=3",
+          "fetchedAt": "2026-12-12T11:02:02.931Z",
+          "fromCache": false,
+          "bodySha256": "032e8efa1b730c87d6c504b066df1f6e3051691ab95712518cafcdf364aa2230"
+        }
+      ],
+      "caveats": [
+        "Volume-weighted concentration (24h activity): where trading happened. Not executable depth."
+      ]
+    }
+  },
+  "aggregateTurnoverH24": {
+    "value": {
+      "value": 7.4023919967292,
+      "includedPoolCount": 60,
+      "excludedPoolCount": 0
+    },
+    "level": "derived",
+    "provenance": [
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=1",
+        "fetchedAt": "2026-12-12T11:02:02.148Z",
+        "fromCache": false,
+        "bodySha256": "8b04e4caddec4cdefee8ac8106d9b70c682134c56464fa0f9c8b951a61e1421a"
+      },
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=2",
+        "fetchedAt": "2026-12-12T11:02:02.572Z",
+        "fromCache": false,
+        "bodySha256": "46e627faf0ca3fbf244b4850e896f77323f72b479e524d0c4f507edd72240e0b"
+      },
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump/pools?page=3",
+        "fetchedAt": "2026-12-12T11:02:02.931Z",
+        "fromCache": false,
+        "bodySha256": "032e8efa1b730c87d6c504b066df1f6e3051691ab95712518cafcdf364aa2230"
+      }
+    ],
+    "caveats": [
+      "Turnover = 24h volume / reported reserve. Activity, not execution cost."
+    ]
+  },
+  "referencePrice": {
+    "value": {
+      "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+      "priceUsd": 0.002539287333,
+      "observedAt": "2026-12-12T11:02:01.898Z",
+      "provenance": [
+        {
+          "source": "coingecko",
+          "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+          "fetchedAt": "2026-12-12T11:02:01.898Z",
+          "fromCache": false,
+          "bodySha256": "a0420cfdf81c47a9b9646bb041c4b4f91c7ae1a5168764dcf2e91bb91b6ce6b0"
+        }
+      ]
+    },
+    "level": "aggregator_report",
+    "provenance": [
+      {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+        "fetchedAt": "2026-12-12T11:02:01.898Z",
+        "fromCache": false,
+        "bodySha256": "a0420cfdf81c47a9b9646bb041c4b4f91c7ae1a5168764dcf2e91bb91b6ce6b0"
+      }
+    ],
+    "caveats": [
+      "CoinGecko onchain price_usd; used only to size rungs, not as an execution price.",
+      "The source gives no per-price timestamp; observedAt is the fetch time."
+    ]
+  },
+  "exitLadder": {
+    "mode": "quoted",
+    "inputMint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+    "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "rungs": [
+      {
+        "value": {
+          "notionalUsd": 100,
+          "inAmountRaw": "39381128200",
+          "outAmountRaw": "99957452",
+          "minOutAmountRaw": "99457664",
+          "effectivePrice": 0.00253820691708878,
+          "priceImpact": -0.007912568353007318,
+          "router": "metis",
+          "routeLabels": [
+            "Meteora DLMM",
+            "Obsidian"
+          ],
+          "routeHops": 2,
+          "contextSlot": null,
+          "requestId": "01a269ea-c46c-7397-bafd-ba33c12568ed",
+          "quotedAt": "2026-12-12T11:02:02.932Z",
+          "ammRoute": true,
+          "routerKind": "amm",
+          "valueRetention": 0.99957452,
+          "degradationVsFirst": 0,
+          "distinctVenues": [
+            "Meteora DLMM",
+            "Obsidian"
+          ],
+          "intermediateMints": [
+            "So11111111111111111111111111111111111111112"
+          ],
+          "failureReason": null
+        },
+        "level": "quote_observation",
+        "provenance": [
+          {
+            "source": "jupiter",
+            "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=39381128200&slippageBps=50",
+            "fetchedAt": "2026-12-12T11:02:03.398Z",
+            "fromCache": false,
+            "bodySha256": "d35de776597de651a5150d72201b52b5e0816013e945200f6c2a9981ef94871d"
+          }
+        ],
+        "caveats": [
+          "Router quote, not a realized execution.",
+          "minOutAmountRaw is the quote's minimum output after slippage, not an on-chain guarantee: no transaction was built or submitted.",
+          "Excludes landing fees, MEV, and state changes between rungs.",
+          "A ladder of quotes is not total executable market capacity."
+        ]
+      },
+      {
+        "value": {
+          "notionalUsd": 1000,
+          "inAmountRaw": "393811282009",
+          "outAmountRaw": "994784753",
+          "minOutAmountRaw": "989810830",
+          "effectivePrice": 0.002526044322359626,
+          "priceImpact": -0.01266645870204515,
+          "router": "okx",
+          "routeLabels": [
+            "OKX DEX Router"
+          ],
+          "routeHops": 1,
+          "contextSlot": null,
+          "requestId": "01a269ea-c81e-77b6-ba30-866896073d4f",
+          "quotedAt": "2026-12-12T11:02:03.399Z",
+          "ammRoute": false,
+          "routerKind": "rfq_external",
+          "valueRetention": 0.994784753,
+          "degradationVsFirst": 0.004791805840283492,
+          "distinctVenues": [
+            "OKX DEX Router"
+          ],
+          "intermediateMints": [],
+          "failureReason": null
+        },
+        "level": "quote_observation",
+        "provenance": [
+          {
+            "source": "jupiter",
+            "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=393811282009&slippageBps=50",
+            "fetchedAt": "2026-12-12T11:02:04.352Z",
+            "fromCache": false,
+            "bodySha256": "71f4e5e10b8cdd1c8b8e6fe53e8730882597b9a10b1f757c72d5aadd3baf3c99"
+          }
+        ],
+        "caveats": [
+          "Router quote, not a realized execution.",
+          "minOutAmountRaw is the quote's minimum output after slippage, not an on-chain guarantee: no transaction was built or submitted.",
+          "Excludes landing fees, MEV, and state changes between rungs.",
+          "A ladder of quotes is not total executable market capacity.",
+          "Filled by an RFQ/external router: route steps do not describe AMM pools, so venue counts here are not pool fragmentation."
+        ]
+      },
+      {
+        "value": {
+          "notionalUsd": 10000,
+          "inAmountRaw": "3938112820098",
+          "outAmountRaw": "9668179490",
+          "minOutAmountRaw": "9619838593",
+          "effectivePrice": 0.002455028571212799,
+          "priceImpact": -0.04042378364170969,
+          "router": "okx",
+          "routeLabels": [
+            "OKX DEX Router"
+          ],
+          "routeHops": 1,
+          "contextSlot": null,
+          "requestId": "01a269ea-cc94-75ae-929c-62d27f592692",
+          "quotedAt": "2026-12-12T11:02:04.353Z",
+          "ammRoute": false,
+          "routerKind": "rfq_external",
+          "valueRetention": 0.9668179490000001,
+          "degradationVsFirst": 0.03277051422245081,
+          "distinctVenues": [
+            "OKX DEX Router"
+          ],
+          "intermediateMints": [],
+          "failureReason": null
+        },
+        "level": "quote_observation",
+        "provenance": [
+          {
+            "source": "jupiter",
+            "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=3938112820098&slippageBps=50",
+            "fetchedAt": "2026-12-12T11:02:05.491Z",
+            "fromCache": false,
+            "bodySha256": "87d802838bb86d83ec104c6cba87e33818eb3950eacb74b327d18158e2c8e733"
+          }
+        ],
+        "caveats": [
+          "Router quote, not a realized execution.",
+          "minOutAmountRaw is the quote's minimum output after slippage, not an on-chain guarantee: no transaction was built or submitted.",
+          "Excludes landing fees, MEV, and state changes between rungs.",
+          "A ladder of quotes is not total executable market capacity.",
+          "Filled by an RFQ/external router: route steps do not describe AMM pools, so venue counts here are not pool fragmentation."
+        ]
+      },
+      {
+        "value": {
+          "notionalUsd": 50000,
+          "inAmountRaw": "19690564100490",
+          "outAmountRaw": "43545548044",
+          "minOutAmountRaw": "43327820304",
+          "effectivePrice": 0.002211493171133496,
+          "priceImpact": -0.13561240201365624,
+          "router": "okx",
+          "routeLabels": [
+            "OKX DEX Router"
+          ],
+          "routeHops": 1,
+          "contextSlot": null,
+          "requestId": "01a269ea-d0bc-7658-a2cf-2c495c924d07",
+          "quotedAt": "2026-12-12T11:02:05.491Z",
+          "ammRoute": false,
+          "routerKind": "rfq_external",
+          "valueRetention": 0.8709109608800001,
+          "degradationVsFirst": 0.1287183262151106,
+          "distinctVenues": [
+            "OKX DEX Router"
+          ],
+          "intermediateMints": [],
+          "failureReason": null
+        },
+        "level": "quote_observation",
+        "provenance": [
+          {
+            "source": "jupiter",
+            "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=19690564100490&slippageBps=50",
+            "fetchedAt": "2026-12-12T11:02:06.554Z",
+            "fromCache": false,
+            "bodySha256": "d6de82c25e7e5fe51b3a60b843110547beae28f70b3d993ae9bc1308608d8670"
+          }
+        ],
+        "caveats": [
+          "Router quote, not a realized execution.",
+          "minOutAmountRaw is the quote's minimum output after slippage, not an on-chain guarantee: no transaction was built or submitted.",
+          "Excludes landing fees, MEV, and state changes between rungs.",
+          "A ladder of quotes is not total executable market capacity.",
+          "Filled by an RFQ/external router: route steps do not describe AMM pools, so venue counts here are not pool fragmentation."
+        ]
+      },
+      {
+        "value": {
+          "notionalUsd": 100000,
+          "inAmountRaw": "39381128200980",
+          "outAmountRaw": "78840523287",
+          "minOutAmountRaw": "78446320671",
+          "effectivePrice": 0.0020019874210977545,
+          "priceImpact": -0.21750013940373034,
+          "router": "okx",
+          "routeLabels": [
+            "OKX DEX Router"
+          ],
+          "routeHops": 1,
+          "contextSlot": null,
+          "requestId": "01a269ea-d503-7401-ba88-c2e5ab3b186f",
+          "quotedAt": "2026-12-12T11:02:06.555Z",
+          "ammRoute": false,
+          "routerKind": "rfq_external",
+          "valueRetention": 0.7884052328700001,
+          "degradationVsFirst": 0.21125917370284664,
+          "distinctVenues": [
+            "OKX DEX Router"
+          ],
+          "intermediateMints": [],
+          "failureReason": null
+        },
+        "level": "quote_observation",
+        "provenance": [
+          {
+            "source": "jupiter",
+            "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=39381128200980&slippageBps=50",
+            "fetchedAt": "2026-12-12T11:02:07.665Z",
+            "fromCache": false,
+            "bodySha256": "3f6c5224a9a9a432ecff66d8de932960603226df7f7321acdff782b5f752413c"
+          }
+        ],
+        "caveats": [
+          "Router quote, not a realized execution.",
+          "minOutAmountRaw is the quote's minimum output after slippage, not an on-chain guarantee: no transaction was built or submitted.",
+          "Excludes landing fees, MEV, and state changes between rungs.",
+          "A ladder of quotes is not total executable market capacity.",
+          "Filled by an RFQ/external router: route steps do not describe AMM pools, so venue counts here are not pool fragmentation."
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "field": "ladder.contextSlot",
+        "reason": "Jupiter V2 /order does not report a slot; state drift across rungs is bounded only by quote timestamps"
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "field": "pools",
+      "reason": "Pool list truncated; concentration covers fetched pools only"
+    },
+    {
+      "field": "ladder.contextSlot",
+      "reason": "Jupiter V2 /order does not report a slot; state drift across rungs is bounded only by quote timestamps"
+    }
+  ],
+  "scope": [
+    "Read-only. No wallet, no signing, no transaction building or submission.",
+    "Pool data are CoinGecko onchain aggregator reports. Quotes are Jupiter Swap V2 router proposals.",
+    "TVL- and volume-weighted concentration describe capital and activity, not executable capacity.",
+    "Total executable market capacity is not measured by this report."
+  ]
+}

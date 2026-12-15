@@ -1,0 +1,5 @@
+{
+  "error": "SourceHttpError: coingecko HTTP 404 at https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/11111111111111111111111111111111",
+  "status": 404,
+  "body": "{\"status\":{\"timestamp\":\"2026-12-12T09:39:26.701Z\",\"error_code\":404,\"error_message\":\"Not found\"}}"
+}

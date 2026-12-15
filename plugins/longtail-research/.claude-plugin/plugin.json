@@ -1,0 +1,9 @@
+{
+  "name": "longtail-research",
+  "version": "0.1.0",
+  "description": "LongTail Exit Radar research tools over remote MCP: Solana long-tail token discovery, router leave-one-out quote experiments and evidence retrieval. No wallet, signing, transaction construction or submission. Tools make upstream API requests (operator quota, rate-limited) and write per-user evidence-journal records. Sign-in with Auth0; capabilities come from your Auth0 permissions.",
+  "author": { "name": "egpivo" },
+  "repository": "https://github.com/egpivo/longtail-intelligence",
+  "license": "MIT",
+  "keywords": ["solana", "research", "mcp", "routing", "liquidity"]
+}

@@ -1,0 +1,1229 @@
+{
+ "runId": "run_20261215-0804-0000-b04c",
+ "principalId": "remote:auth0|fixture-alice",
+ "tool": "run_router_loo",
+ "args": {
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "sizesUsd": [
+   100,
+   1000
+  ],
+  "routers": [
+   "metis",
+   "jupiterz",
+   "dflow",
+   "okx"
+  ],
+  "observationsPerSize": 1,
+  "seed": 20260823,
+  "maxDriftBps": 5,
+  "maxBracketSpanSec": 20.0
+ },
+ "dedupeKey": "fixture",
+ "createdAt": "2026-12-15T08:04:10.113Z",
+ "finishedAt": "2026-12-15T08:04:22.567Z",
+ "status": "completed",
+ "requestBudget": 12,
+ "requestsIssued": 12,
+ "config": {
+  "routers": [
+   "metis",
+   "jupiterz",
+   "dflow",
+   "okx"
+  ],
+  "observationsPerSize": 1,
+  "seed": 20260823,
+  "maxDriftBps": 5,
+  "maxBracketSpanMs": 20000,
+  "slippageBps": 50,
+  "maxRequests": 60,
+  "sizesUsd": [
+   100,
+   1000
+  ]
+ },
+ "raw": {
+  "input": {
+   "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "inputDecimals": 5,
+   "outputDecimals": 6,
+   "reference": {
+    "priceUsd": 1.766733562e-06,
+    "observedAt": "2026-12-15T08:04:10.108Z",
+    "provenance": [
+     {
+      "source": "coingecko",
+      "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "fetchedAt": "2026-12-15T08:04:10.108Z",
+      "fromCache": false,
+      "bodySha256": "2d072b1970bf9178909d06fbc2f43e11a8b416473b98301af215e051507fd709"
+     }
+    ]
+   }
+  },
+  "sets": [
+   {
+    "setId": "s100-1",
+    "intent": {
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inputDecimals": 5,
+     "outputDecimals": 6,
+     "reference": {
+      "priceUsd": 1.766733562e-06,
+      "observedAt": "2026-12-15T08:04:10.108Z",
+      "provenance": [
+       {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "fetchedAt": "2026-12-15T08:04:10.108Z",
+        "fromCache": false,
+        "bodySha256": "2d072b1970bf9178909d06fbc2f43e11a8b416473b98301af215e051507fd709"
+       }
+      ]
+     },
+     "sizeUsd": 100,
+     "amountRaw": "5660163034815"
+    },
+    "armOrder": [
+     "okx",
+     "dflow",
+     "metis",
+     "jupiterz"
+    ],
+    "quotes": [
+     {
+      "arm": {
+       "kind": "baseline",
+       "label": "A1"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "5660163034815",
+       "excludeRouters": [],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:10.114Z",
+      "respondedAt": "2026-12-15T08:04:10.774Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "metis",
+      "inAmountRaw": "5660163034815",
+      "outAmountRaw": "99760140",
+      "priceImpactPoints": -0.19763132923106103,
+      "requestId": "01a278ba-fe65-7263-ba7f-8c747c526727",
+      "routePlan": [
+       {
+        "venueLabel": "Scorch",
+        "marketKey": "EcARjmSG7K8AWxG2bT91qgD7cjFgDofSou3dyuWCZTv3",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmountRaw": "5660163034815",
+        "outAmountRaw": "1814620000",
+        "allocationBps": 10000
+       },
+       {
+        "venueLabel": "Whirlpool",
+        "marketKey": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "outputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "inAmountRaw": "1814620000",
+        "outAmountRaw": "550834348",
+        "allocationBps": 10000
+       },
+       {
+        "venueLabel": "JupiterRfqV2",
+        "marketKey": "6GRNTzKpE51xwaMp1YGEcMUQPJWLmvLsNVyrkauqjcyK",
+        "inputMint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "550834348",
+        "outAmountRaw": "99860000",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5660163034815&slippageBps=50",
+       "fetchedAt": "2026-12-15T08:04:10.773Z",
+       "fromCache": false,
+       "bodySha256": "cc805b8b11c609ddbde8fa6152918b39a1b3e54444a4a212f6f0029f13716aef"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "okx"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "5660163034815",
+       "excludeRouters": [
+        "okx"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:10.774Z",
+      "respondedAt": "2026-12-15T08:04:11.566Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "metis",
+      "inAmountRaw": "5660163034815",
+      "outAmountRaw": "99691725",
+      "priceImpactPoints": -0.2660752894401351,
+      "requestId": "01a278bb-017a-7558-9715-69130774a568",
+      "routePlan": [
+       {
+        "venueLabel": "Scorch",
+        "marketKey": "EcARjmSG7K8AWxG2bT91qgD7cjFgDofSou3dyuWCZTv3",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmountRaw": "5660163034815",
+        "outAmountRaw": "1814590000",
+        "allocationBps": 10000
+       },
+       {
+        "venueLabel": "HumidiFi",
+        "marketKey": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "1814590000",
+        "outAmountRaw": "99791516",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5660163034815&slippageBps=50&excludeRouters=okx",
+       "fetchedAt": "2026-12-15T08:04:11.560Z",
+       "fromCache": false,
+       "bodySha256": "6d1309d3ef36448f1e7ab16a2f99f7193e75c5ede985d8c93cf5b1cb4605485b"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "dflow"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "5660163034815",
+       "excludeRouters": [
+        "dflow"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:11.566Z",
+      "respondedAt": "2026-12-15T08:04:12.672Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "metis",
+      "inAmountRaw": "5660163034815",
+      "outAmountRaw": "99686406",
+      "priceImpactPoints": -0.27139654098368865,
+      "requestId": "01a278bb-05ca-7599-8394-579e4b6ad59a",
+      "routePlan": [
+       {
+        "venueLabel": "Scorch",
+        "marketKey": "EcARjmSG7K8AWxG2bT91qgD7cjFgDofSou3dyuWCZTv3",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmountRaw": "5660163034815",
+        "outAmountRaw": "1814170000",
+        "allocationBps": 10000
+       },
+       {
+        "venueLabel": "HumidiFi",
+        "marketKey": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "1814170000",
+        "outAmountRaw": "99786192",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5660163034815&slippageBps=50&excludeRouters=dflow",
+       "fetchedAt": "2026-12-15T08:04:12.671Z",
+       "fromCache": false,
+       "bodySha256": "2c1ee1f73ab45bb795df6233ff474a967ffab8e1182033ebe80f00d74b181e64"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "metis"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "5660163034815",
+       "excludeRouters": [
+        "metis"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:12.672Z",
+      "respondedAt": "2026-12-15T08:04:13.767Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "okx",
+      "inAmountRaw": "5660163034815",
+      "outAmountRaw": "99693297",
+      "priceImpactPoints": -0.2645026240093335,
+      "requestId": "01a278bb-0a1e-74ac-9c84-0b1ac80daa6e",
+      "routePlan": [
+       {
+        "venueLabel": "OKX DEX Router",
+        "marketKey": "proVF4pMXVaYqmy4NjniPh4pqKNfMmsihgd4wdkCX3u",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "5660163034815",
+        "outAmountRaw": "99693297",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5660163034815&slippageBps=50&excludeRouters=metis",
+       "fetchedAt": "2026-12-15T08:04:13.767Z",
+       "fromCache": false,
+       "bodySha256": "b2a07243770514a08e847c9e972a6983124013a7afe1ef690dd13bddfd4ee64b"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "jupiterz"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "5660163034815",
+       "excludeRouters": [
+        "jupiterz"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:13.767Z",
+      "respondedAt": "2026-12-15T08:04:14.640Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "metis",
+      "inAmountRaw": "5660163034815",
+      "outAmountRaw": "99685439",
+      "priceImpactPoints": -0.2723639503167535,
+      "requestId": "01a278bb-0e61-764b-85f3-feef7bc796ab",
+      "routePlan": [
+       {
+        "venueLabel": "Scorch",
+        "marketKey": "EcARjmSG7K8AWxG2bT91qgD7cjFgDofSou3dyuWCZTv3",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmountRaw": "5660163034815",
+        "outAmountRaw": "1814630000",
+        "allocationBps": 10000
+       },
+       {
+        "venueLabel": "HumidiFi",
+        "marketKey": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "1814630000",
+        "outAmountRaw": "99785224",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5660163034815&slippageBps=50&excludeRouters=jupiterz",
+       "fetchedAt": "2026-12-15T08:04:14.640Z",
+       "fromCache": false,
+       "bodySha256": "d5828ac8bab26d06c88f24d706f82265bbac68946d02ce65e10188e8128b0c3b"
+      }
+     },
+     {
+      "arm": {
+       "kind": "baseline",
+       "label": "A2"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "5660163034815",
+       "excludeRouters": [],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:14.640Z",
+      "respondedAt": "2026-12-15T08:04:16.008Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "metis",
+      "inAmountRaw": "5660163034815",
+      "outAmountRaw": "99692182",
+      "priceImpactPoints": -0.26561809599111297,
+      "requestId": "01a278bb-12dd-7565-98b4-63ad6cb273d0",
+      "routePlan": [
+       {
+        "venueLabel": "Scorch",
+        "marketKey": "EcARjmSG7K8AWxG2bT91qgD7cjFgDofSou3dyuWCZTv3",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmountRaw": "5660163034815",
+        "outAmountRaw": "1814600000",
+        "allocationBps": 10000
+       },
+       {
+        "venueLabel": "HumidiFi",
+        "marketKey": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "1814600000",
+        "outAmountRaw": "99791973",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5660163034815&slippageBps=50",
+       "fetchedAt": "2026-12-15T08:04:16.007Z",
+       "fromCache": false,
+       "bodySha256": "0d6a82635703332fb033bed5f6b5841a9a738ecf8a3c2dd114c21f0d5274b6dd"
+      }
+     }
+    ]
+   },
+   {
+    "setId": "s1000-1",
+    "intent": {
+     "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+     "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "inputDecimals": 5,
+     "outputDecimals": 6,
+     "reference": {
+      "priceUsd": 1.766733562e-06,
+      "observedAt": "2026-12-15T08:04:10.108Z",
+      "provenance": [
+       {
+        "source": "coingecko",
+        "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "fetchedAt": "2026-12-15T08:04:10.108Z",
+        "fromCache": false,
+        "bodySha256": "2d072b1970bf9178909d06fbc2f43e11a8b416473b98301af215e051507fd709"
+       }
+      ]
+     },
+     "sizeUsd": 1000,
+     "amountRaw": "56601630348153"
+    },
+    "armOrder": [
+     "jupiterz",
+     "metis",
+     "dflow",
+     "okx"
+    ],
+    "quotes": [
+     {
+      "arm": {
+       "kind": "baseline",
+       "label": "A1"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "56601630348153",
+       "excludeRouters": [],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:16.008Z",
+      "respondedAt": "2026-12-15T08:04:17.055Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "jupiterz",
+      "inAmountRaw": "56601630348153",
+      "outAmountRaw": "996868694",
+      "priceImpactPoints": -0.2709329448307958,
+      "requestId": "01a278bb-16fc-73db-9158-9e7d1291b815",
+      "routePlan": [
+       {
+        "venueLabel": "JupiterZ",
+        "marketKey": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "56601630348153",
+        "outAmountRaw": "996868694",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=56601630348153&slippageBps=50",
+       "fetchedAt": "2026-12-15T08:04:17.055Z",
+       "fromCache": false,
+       "bodySha256": "4296e02a0242a24d27f2f03e7e7c3684fffc408ea46a9075b2a3b03af5e1e356"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "jupiterz"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "56601630348153",
+       "excludeRouters": [
+        "jupiterz"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:17.055Z",
+      "respondedAt": "2026-12-15T08:04:17.918Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "metis",
+      "inAmountRaw": "56601630348153",
+      "outAmountRaw": "996204550",
+      "priceImpactPoints": -0.33737545818180437,
+      "requestId": "01a278bb-1b4f-75ba-b163-a2260183a733",
+      "routePlan": [
+       {
+        "venueLabel": "Scorch",
+        "marketKey": "EcARjmSG7K8AWxG2bT91qgD7cjFgDofSou3dyuWCZTv3",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmountRaw": "42309718685244",
+        "outAmountRaw": "13557740000",
+        "allocationBps": 7475
+       },
+       {
+        "venueLabel": "Whirlpool",
+        "marketKey": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "So11111111111111111111111111111111111111112",
+        "inAmountRaw": "14291911662909",
+        "outAmountRaw": "4575354193",
+        "allocationBps": 2525
+       },
+       {
+        "venueLabel": "BisonFi",
+        "marketKey": "8FnX3xo2yYw3EUE6w3nQA4GfXGS9wpK6oj3veJpbFzLo",
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "9130012926",
+        "outAmountRaw": "502110309",
+        "allocationBps": 5035
+       },
+       {
+        "venueLabel": "HumidiFi",
+        "marketKey": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+        "inputMint": "So11111111111111111111111111111111111111112",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "9003081267",
+        "outAmountRaw": "495091442",
+        "allocationBps": 4965
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=56601630348153&slippageBps=50&excludeRouters=jupiterz",
+       "fetchedAt": "2026-12-15T08:04:17.918Z",
+       "fromCache": false,
+       "bodySha256": "2a6c25545a1870424016e546c5515a262c885ed8c1c9d45cc6afc14edd3680a3"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "metis"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "56601630348153",
+       "excludeRouters": [
+        "metis"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:17.919Z",
+      "respondedAt": "2026-12-15T08:04:19.263Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "jupiterz",
+      "inAmountRaw": "56601630348153",
+      "outAmountRaw": "996868707",
+      "priceImpactPoints": -0.27093164428049943,
+      "requestId": "01a278bb-1f98-702f-967a-4a3bad1c65f6",
+      "routePlan": [
+       {
+        "venueLabel": "JupiterZ",
+        "marketKey": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "56601630348153",
+        "outAmountRaw": "996868707",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=56601630348153&slippageBps=50&excludeRouters=metis",
+       "fetchedAt": "2026-12-15T08:04:19.263Z",
+       "fromCache": false,
+       "bodySha256": "db7a3e683e3902ca5027abeeb6d0ce922b70fe739659481d8c2d6922e7c6d953"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "dflow"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "56601630348153",
+       "excludeRouters": [
+        "dflow"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:19.263Z",
+      "respondedAt": "2026-12-15T08:04:20.409Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "jupiterz",
+      "inAmountRaw": "56601630348153",
+      "outAmountRaw": "996868717",
+      "priceImpactPoints": -0.2709306438571998,
+      "requestId": "01a278bb-23e9-762a-88ac-ad791e84c2fe",
+      "routePlan": [
+       {
+        "venueLabel": "JupiterZ",
+        "marketKey": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "56601630348153",
+        "outAmountRaw": "996868717",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=56601630348153&slippageBps=50&excludeRouters=dflow",
+       "fetchedAt": "2026-12-15T08:04:20.409Z",
+       "fromCache": false,
+       "bodySha256": "3fac97c24d9982838e316d8601f2040e2a29ce6e9bb21f79050e6bed85160894"
+      }
+     },
+     {
+      "arm": {
+       "kind": "exclude",
+       "router": "okx"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "56601630348153",
+       "excludeRouters": [
+        "okx"
+       ],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:20.409Z",
+      "respondedAt": "2026-12-15T08:04:21.469Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "jupiterz",
+      "inAmountRaw": "56601630348153",
+      "outAmountRaw": "996868718",
+      "priceImpactPoints": -0.27093054381486753,
+      "requestId": "01a278bb-2833-75cd-b703-be59bf5b4b4d",
+      "routePlan": [
+       {
+        "venueLabel": "JupiterZ",
+        "marketKey": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "56601630348153",
+        "outAmountRaw": "996868718",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=56601630348153&slippageBps=50&excludeRouters=okx",
+       "fetchedAt": "2026-12-15T08:04:21.469Z",
+       "fromCache": false,
+       "bodySha256": "fbaf76fb1070c9d961cc525da9c7c9120081a03e0952591abb65e3fb32de1fc6"
+      }
+     },
+     {
+      "arm": {
+       "kind": "baseline",
+       "label": "A2"
+      },
+      "request": {
+       "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+       "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "amountRaw": "56601630348153",
+       "excludeRouters": [],
+       "slippageBps": 50
+      },
+      "requestedAt": "2026-12-15T08:04:21.469Z",
+      "respondedAt": "2026-12-15T08:04:22.567Z",
+      "httpStatus": 200,
+      "ok": true,
+      "failureReason": null,
+      "apiMode": "manual",
+      "selectedRouter": "jupiterz",
+      "inAmountRaw": "56601630348153",
+      "outAmountRaw": "996868716",
+      "priceImpactPoints": -0.27093074389953203,
+      "requestId": "01a278bb-2c84-77d4-a752-9d6b24a89054",
+      "routePlan": [
+       {
+        "venueLabel": "JupiterZ",
+        "marketKey": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+        "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+        "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "inAmountRaw": "56601630348153",
+        "outAmountRaw": "996868716",
+        "allocationBps": 10000
+       }
+      ],
+      "provenance": {
+       "source": "jupiter",
+       "requestUrl": "https://api.jup.ag/swap/v2/order?inputMint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=56601630348153&slippageBps=50",
+       "fetchedAt": "2026-12-15T08:04:22.567Z",
+       "fromCache": false,
+       "bodySha256": "6b0a8410cadb138be2d5c37fa537027ce7ba4ac930df19512f951900ec66e4bc"
+      }
+     }
+    ]
+   }
+  ],
+  "intentsSkipped": []
+ },
+ "result": {
+  "harness": "routing-harness/1",
+  "generatedAt": "2026-12-15T08:04:22.569Z",
+  "pair": {
+   "inputMint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "config": {
+   "routers": [
+    "metis",
+    "jupiterz",
+    "dflow",
+    "okx"
+   ],
+   "observationsPerSize": 1,
+   "seed": 20260823,
+   "maxDriftBps": 5,
+   "maxBracketSpanMs": 20000,
+   "slippageBps": 50,
+   "maxRequests": 60,
+   "sizesUsd": [
+    100,
+    1000
+   ]
+  },
+  "sets": {
+   "attempted": 2,
+   "stable": 1,
+   "unstable": [
+    {
+     "setId": "s100-1",
+     "reasons": [
+      "A1/A2 drift 6.81 bps \u2265 5 bps"
+     ]
+    }
+   ]
+  },
+  "dependency": [
+   {
+    "router": "metis",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianLooBps": null,
+    "values": []
+   },
+   {
+    "router": "metis",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianLooBps": -2.0062822e-05,
+    "values": [
+     -2.0062822e-05
+    ]
+   },
+   {
+    "router": "jupiterz",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianLooBps": null,
+    "values": []
+   },
+   {
+    "router": "jupiterz",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianLooBps": 6.666853709913,
+    "values": [
+     6.666853709913
+    ]
+   },
+   {
+    "router": "dflow",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianLooBps": null,
+    "values": []
+   },
+   {
+    "router": "dflow",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianLooBps": -0.000120376934,
+    "values": [
+     -0.000120376934
+    ]
+   },
+   {
+    "router": "okx",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianLooBps": null,
+    "values": []
+   },
+   {
+    "router": "okx",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianLooBps": -0.000130408345,
+    "values": [
+     -0.000130408345
+    ]
+   }
+  ],
+  "fallback": [
+   {
+    "router": "metis",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianFallbackRatio": null,
+    "fallbackRouters": []
+   },
+   {
+    "router": "metis",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianFallbackRatio": 1.000000002006,
+    "fallbackRouters": [
+     "jupiterz"
+    ]
+   },
+   {
+    "router": "jupiterz",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianFallbackRatio": null,
+    "fallbackRouters": []
+   },
+   {
+    "router": "jupiterz",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianFallbackRatio": 0.999333758802,
+    "fallbackRouters": [
+     "metis"
+    ]
+   },
+   {
+    "router": "dflow",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianFallbackRatio": null,
+    "fallbackRouters": []
+   },
+   {
+    "router": "dflow",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianFallbackRatio": 1.000000012037,
+    "fallbackRouters": [
+     "jupiterz"
+    ]
+   },
+   {
+    "router": "okx",
+    "sizeUsd": 100,
+    "n": 0,
+    "medianFallbackRatio": null,
+    "fallbackRouters": []
+   },
+   {
+    "router": "okx",
+    "sizeUsd": 1000,
+    "n": 1,
+    "medianFallbackRatio": 1.00000001304,
+    "fallbackRouters": [
+     "jupiterz"
+    ]
+   }
+  ],
+  "composition": [
+   {
+    "setId": "s100-1",
+    "arm": "A1",
+    "selectedRouter": "metis",
+    "routerClass": "amm_aggregator",
+    "venues": [
+     "Scorch",
+     "Whirlpool",
+     "JupiterRfqV2"
+    ],
+    "intermediateMints": [
+     "So11111111111111111111111111111111111111112",
+     "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+    ],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s100-1",
+    "arm": "exclude:okx",
+    "selectedRouter": "metis",
+    "routerClass": "amm_aggregator",
+    "venues": [
+     "Scorch",
+     "HumidiFi"
+    ],
+    "intermediateMints": [
+     "So11111111111111111111111111111111111111112"
+    ],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s100-1",
+    "arm": "exclude:dflow",
+    "selectedRouter": "metis",
+    "routerClass": "amm_aggregator",
+    "venues": [
+     "Scorch",
+     "HumidiFi"
+    ],
+    "intermediateMints": [
+     "So11111111111111111111111111111111111111112"
+    ],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s100-1",
+    "arm": "exclude:metis",
+    "selectedRouter": "okx",
+    "routerClass": "external_aggregator",
+    "venues": [
+     "OKX DEX Router"
+    ],
+    "intermediateMints": [],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s100-1",
+    "arm": "exclude:jupiterz",
+    "selectedRouter": "metis",
+    "routerClass": "amm_aggregator",
+    "venues": [
+     "Scorch",
+     "HumidiFi"
+    ],
+    "intermediateMints": [
+     "So11111111111111111111111111111111111111112"
+    ],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s100-1",
+    "arm": "A2",
+    "selectedRouter": "metis",
+    "routerClass": "amm_aggregator",
+    "venues": [
+     "Scorch",
+     "HumidiFi"
+    ],
+    "intermediateMints": [
+     "So11111111111111111111111111111111111111112"
+    ],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s1000-1",
+    "arm": "A1",
+    "selectedRouter": "jupiterz",
+    "routerClass": "rfq",
+    "venues": [
+     "JupiterZ"
+    ],
+    "intermediateMints": [],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s1000-1",
+    "arm": "exclude:jupiterz",
+    "selectedRouter": "metis",
+    "routerClass": "amm_aggregator",
+    "venues": [
+     "Scorch",
+     "Whirlpool",
+     "BisonFi",
+     "HumidiFi"
+    ],
+    "intermediateMints": [
+     "So11111111111111111111111111111111111111112"
+    ],
+    "partialAllocationSteps": 4
+   },
+   {
+    "setId": "s1000-1",
+    "arm": "exclude:metis",
+    "selectedRouter": "jupiterz",
+    "routerClass": "rfq",
+    "venues": [
+     "JupiterZ"
+    ],
+    "intermediateMints": [],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s1000-1",
+    "arm": "exclude:dflow",
+    "selectedRouter": "jupiterz",
+    "routerClass": "rfq",
+    "venues": [
+     "JupiterZ"
+    ],
+    "intermediateMints": [],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s1000-1",
+    "arm": "exclude:okx",
+    "selectedRouter": "jupiterz",
+    "routerClass": "rfq",
+    "venues": [
+     "JupiterZ"
+    ],
+    "intermediateMints": [],
+    "partialAllocationSteps": 0
+   },
+   {
+    "setId": "s1000-1",
+    "arm": "A2",
+    "selectedRouter": "jupiterz",
+    "routerClass": "rfq",
+    "venues": [
+     "JupiterZ"
+    ],
+    "intermediateMints": [],
+    "partialAllocationSteps": 0
+   }
+  ],
+  "sizeSensitivity": [
+   {
+    "router": "metis",
+    "bySize": [
+     {
+      "sizeUsd": 100,
+      "medianLooBps": null,
+      "n": 0
+     },
+     {
+      "sizeUsd": 1000,
+      "medianLooBps": -2.0062822e-05,
+      "n": 1
+     }
+    ]
+   },
+   {
+    "router": "jupiterz",
+    "bySize": [
+     {
+      "sizeUsd": 100,
+      "medianLooBps": null,
+      "n": 0
+     },
+     {
+      "sizeUsd": 1000,
+      "medianLooBps": 6.666853709913,
+      "n": 1
+     }
+    ]
+   },
+   {
+    "router": "dflow",
+    "bySize": [
+     {
+      "sizeUsd": 100,
+      "medianLooBps": null,
+      "n": 0
+     },
+     {
+      "sizeUsd": 1000,
+      "medianLooBps": -0.000120376934,
+      "n": 1
+     }
+    ]
+   },
+   {
+    "router": "okx",
+    "bySize": [
+     {
+      "sizeUsd": 100,
+      "medianLooBps": null,
+      "n": 0
+     },
+     {
+      "sizeUsd": 1000,
+      "medianLooBps": -0.000130408345,
+      "n": 1
+     }
+    ]
+   }
+  ],
+  "availability": [
+   {
+    "router": "metis",
+    "counts": {
+     "ok": 2,
+     "failed": 0,
+     "blocked": 0,
+     "exclusion_not_honoured": 0,
+     "baseline_unavailable": 0,
+     "mode_mismatch": 0
+    }
+   },
+   {
+    "router": "jupiterz",
+    "counts": {
+     "ok": 2,
+     "failed": 0,
+     "blocked": 0,
+     "exclusion_not_honoured": 0,
+     "baseline_unavailable": 0,
+     "mode_mismatch": 0
+    }
+   },
+   {
+    "router": "dflow",
+    "counts": {
+     "ok": 2,
+     "failed": 0,
+     "blocked": 0,
+     "exclusion_not_honoured": 0,
+     "baseline_unavailable": 0,
+     "mode_mismatch": 0
+    }
+   },
+   {
+    "router": "okx",
+    "counts": {
+     "ok": 2,
+     "failed": 0,
+     "blocked": 0,
+     "exclusion_not_honoured": 0,
+     "baseline_unavailable": 0,
+     "mode_mismatch": 0
+    }
+   }
+  ],
+  "evidence": {
+   "driftBps": [
+    {
+     "setId": "s100-1",
+     "value": 6.814460650901
+    },
+    {
+     "setId": "s1000-1",
+     "value": 0.000220691048
+    }
+   ],
+   "spanMs": [
+    {
+     "setId": "s100-1",
+     "value": 5894
+    },
+    {
+     "setId": "s1000-1",
+     "value": 6559
+    }
+   ],
+   "apiModes": [
+    "manual"
+   ],
+   "issues": [],
+   "seed": 20260823,
+   "requestsIssued": 12,
+   "requestBudget": 12,
+   "referencePrice": {
+    "priceUsd": 1.766733562e-06,
+    "observedAt": "2026-12-15T08:04:10.108Z",
+    "provenance": [
+     {
+      "source": "coingecko",
+      "requestUrl": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "fetchedAt": "2026-12-15T08:04:10.108Z",
+      "fromCache": false,
+      "bodySha256": "2d072b1970bf9178909d06fbc2f43e11a8b416473b98301af215e051507fd709"
+     }
+    ]
+   },
+   "limitations": [
+    "Quote-stage dependency only: quotes are not realized executions, and no transaction was built, signed or submitted.",
+    "An API exclusion experiment is not a router outage: it does not measure outage resilience.",
+    "Selected-router frequency in this probe is not production router market share.",
+    "Quote output is not executable capacity; fallback ratio is the quality of the replacement quote, not liquidity.",
+    "Route allocation (routePlan bps per leg) is not pool liquidity concentration; venue labels are not pools; RFQ (JupiterZ) and external aggregators (DFlow, OKX) are not AMM pools.",
+    "All arms carry the same optional parameters, so the API reports mode \"manual\"; results may differ from the default \"ultra\" mode.",
+    "Excluding JupiterZ may not remove JupiterZ liquidity embedded elsewhere; exclude-r identifies execution-path dependence, not a standalone router valuation.",
+    "Jupiter V2 /order returns no context slot: same-state comparison relies on the A1/A2 bracket only."
+   ]
+  }
+ },
+ "validation": {
+  "ok": true,
+  "issues": [
+   "s100-1 rejected: A1/A2 drift 6.81 bps \u2265 5 bps"
+  ]
+ },
+ "unresolved": [],
+ "outcome": "1/2 stable matched sets"
+}

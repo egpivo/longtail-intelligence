@@ -1,0 +1,36 @@
+# LongTail MCP for the Grok Build Terminal UI (`grok` CLI). NOT for the Agents Window
+# (desktop app): see agents-window.mcp.json.example.
+# Copy into ~/.grok/config.toml, or <project>/.grok/config.toml (applies only once the folder
+# is trusted: `grok --trust` or the interactive grant).
+# Validated offline by: npm run agents:check-grok   (grok 2.0.21 / public 1.0.112; no login,
+# no network request to LongTail)
+#
+# NOT USABLE YET: the LongTail Auth0 tenant has no Grok client, and the server's azp allowlist
+# contains only the Claude Code client. Never put the Claude Code client id here.
+#
+# OAuth: use this [oauth] table with camelCase keys. Verified against grok-build source and
+# the binary:
+# - snake_case keys (client_id, callback_port) are silently ignored;
+# - the flat `oauth_client_id` form has no callback port (random port, cannot match a fixed
+#   Auth0 callback);
+# - a value of the wrong type drops the whole server silently.
+# With callbackPort 8767 the CLI binds 127.0.0.1:8767 and sends
+# redirect_uri = http://127.0.0.1:8767/callback (crates/codegen/xai-grok-mcp/src/oauth.rs).
+
+[mcp_servers.longtail]
+url = "https://longtail-exit-radar.proofmeter.workers.dev/mcp"
+
+[mcp_servers.longtail.oauth]
+clientId = "OWNER_APPROVED_GROK_CLIENT_ID"
+callbackPort = 8767
+scopes = ["longtail.read", "longtail.routing_probe"]
+
+# Always ask before tools that spend quota or write (they are not read-only). Host-side prompts;
+# since D32 the server also requires its own browser approval for run_router_loo. Never run
+# LongTail with --always-approve/--yolo.
+[permission]
+ask = [
+  "MCPTool(longtail__run_router_loo)",
+  "MCPTool(longtail__discover_tokens)",
+  "MCPTool(longtail__record_execution_trace)",
+]

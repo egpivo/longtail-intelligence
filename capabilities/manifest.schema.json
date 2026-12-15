@@ -1,0 +1,383 @@
+{
+  "$id": "urn:cordis.capability/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cache": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "maxLength": 300,
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "not_cached",
+            "dedupe_window",
+            "never_as_current",
+            "idempotent_by_id"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "result",
+        "notes"
+      ],
+      "type": "object"
+    },
+    "compatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "conflicts": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "minHost": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "replaces": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        }
+      },
+      "required": [
+        "minHost",
+        "conflicts",
+        "replaces"
+      ],
+      "type": "object"
+    },
+    "dependencies": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "capability": {
+            "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9_]{1,63}$",
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "capability",
+          "version"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "type": "array"
+    },
+    "description": {
+      "maxLength": 400,
+      "minLength": 10,
+      "type": "string"
+    },
+    "externalApis": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "auth": {
+            "enum": [
+              "operator_key",
+              "none"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[a-z][a-z0-9_]{1,47}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "auth"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9_]{1,63}$",
+      "type": "string"
+    },
+    "interface": {
+      "additionalProperties": false,
+      "properties": {
+        "inputSchema": {
+          "additionalProperties": {},
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "kind": {
+          "const": "mcp_tool",
+          "type": "string"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "outputSchema": {
+          "additionalProperties": {},
+          "propertyNames": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "schemaHash": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "server": {
+          "const": "longtail",
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "server",
+        "tool",
+        "inputSchema",
+        "outputSchema",
+        "schemaHash"
+      ],
+      "type": "object"
+    },
+    "manifestVersion": {
+      "const": "cordis.capability/v1",
+      "type": "string"
+    },
+    "permissions": {
+      "additionalProperties": false,
+      "properties": {
+        "onChain": {
+          "const": "none",
+          "type": "string"
+        },
+        "scopes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        },
+        "sideEffects": {
+          "items": {
+            "enum": [
+              "upstream_requests",
+              "journal_write",
+              "trace_write",
+              "receipt_write",
+              "limiter_event",
+              "approval_write",
+              "workflow_write"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "scopes",
+        "sideEffects",
+        "onChain"
+      ],
+      "type": "object"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "reviewedAt": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "reviewedBy": {
+          "type": "string"
+        },
+        "source": {
+          "const": "git:egpivo/longtail-exit-radar",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "path",
+        "reviewedBy",
+        "reviewedAt"
+      ],
+      "type": "object"
+    },
+    "resources": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "enum": [
+            "none",
+            "per_call"
+          ],
+          "type": "string"
+        },
+        "maxRequestsPerCall": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rateLimit": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "requestBudget": {
+          "maxLength": 200,
+          "type": "string"
+        },
+        "upstreamRequests": {
+          "enum": [
+            "none",
+            "bounded"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "upstreamRequests",
+        "requestBudget",
+        "maxRequestsPerCall",
+        "rateLimit",
+        "approval"
+      ],
+      "type": "object"
+    },
+    "runtime": {
+      "additionalProperties": false,
+      "properties": {
+        "mcpProtocol": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "mode": {
+          "const": "bundled",
+          "type": "string"
+        },
+        "transport": {
+          "items": {
+            "enum": [
+              "streamable_http",
+              "stdio"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "mode",
+        "mcpProtocol",
+        "transport"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "active",
+        "deprecated",
+        "revoked"
+      ],
+      "type": "string"
+    },
+    "supports": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{1,47}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "intents": {
+          "items": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "intents",
+        "facts"
+      ],
+      "type": "object"
+    },
+    "version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "manifestVersion",
+    "id",
+    "version",
+    "status",
+    "description",
+    "supports",
+    "interface",
+    "runtime",
+    "dependencies",
+    "externalApis",
+    "permissions",
+    "resources",
+    "cache",
+    "provenance",
+    "compatibility"
+  ],
+  "title": "CORDIS capability manifest",
+  "type": "object"
+}

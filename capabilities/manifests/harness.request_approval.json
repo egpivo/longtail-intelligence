@@ -1,0 +1,310 @@
+{
+  "manifestVersion": "cordis.capability/v1",
+  "id": "harness.request_approval",
+  "version": "1.0.0",
+  "status": "active",
+  "description": "Record a server-side human approval request for one per_call tool call (run_router_loo): validates the exact args, allocates workflow/run/toolCall ids, stores a server-written description and returns the browser approval URL. The agent cannot approve. Network retries: resend with the same idempotencyKey to get the same request back.",
+  "supports": {
+    "intents": [
+      "B"
+    ],
+    "facts": [
+      "human_approval"
+    ]
+  },
+  "interface": {
+    "kind": "mcp_tool",
+    "server": "longtail",
+    "tool": "request_approval",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "const": "run_router_loo",
+          "description": "The gated tool to run. Only tools whose policy is approval: per_call can be requested."
+        },
+        "args": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {},
+          "description": "The exact run_router_loo arguments you will execute (without harness and traceId)."
+        },
+        "workflowId": {
+          "description": "Reuse an existing workflow; omitted = the server creates one.",
+          "type": "string",
+          "pattern": "^wf_[0-9a-f-]{36}$"
+        },
+        "runId": {
+          "description": "Reuse an existing harness run of yours (state running); omitted = the server starts one.",
+          "type": "string",
+          "pattern": "^hrun_[0-9a-f-]{36}$"
+        },
+        "idempotencyKey": {
+          "description": "Optional retry key (8–64 chars [A-Za-z0-9_-]), scoped to your principal. Resending the same key with the same tool and args (and workflowId/runId, if given) returns the same approval request instead of opening a new one; the same key with a different call is approval_mismatch. Without a key every call opens a new request.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,64}$"
+        }
+      },
+      "required": [
+        "tool",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            },
+            "tool": {
+              "type": "string",
+              "const": "request_approval"
+            },
+            "runId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duplicateOf": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "schemaVersion": {
+                  "type": "string",
+                  "const": "longtail.harness/v1"
+                },
+                "requestId": {
+                  "type": "string",
+                  "pattern": "^apr_[0-9a-f]{32}$"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PENDING",
+                    "HUMAN_APPROVED",
+                    "TOKEN_ISSUED",
+                    "CONSUMED",
+                    "REJECTED",
+                    "EXPIRED",
+                    "REVOKED"
+                  ]
+                },
+                "host": {
+                  "type": "string"
+                },
+                "workflowId": {
+                  "type": "string",
+                  "pattern": "^wf_[0-9a-f-]{36}$"
+                },
+                "runId": {
+                  "type": "string",
+                  "pattern": "^hrun_[0-9a-f-]{36}$"
+                },
+                "toolCallId": {
+                  "type": "string",
+                  "pattern": "^tc_[0-9a-f-]{36}$"
+                },
+                "tool": {
+                  "type": "string"
+                },
+                "argsHash": {
+                  "type": "string"
+                },
+                "policyVersion": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "requestedAt": {
+                  "type": "string"
+                },
+                "expiresAt": {
+                  "type": "string"
+                },
+                "decidedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tokenExpiresAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "consumedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "approvalUrl": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "string"
+                },
+                "approvalToken": {
+                  "description": "Returned once, only to the requester, only after human approval.",
+                  "type": "string",
+                  "pattern": "^lta_[A-Za-z0-9_-]{43}$"
+                },
+                "tokenNote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "schemaVersion",
+                "requestId",
+                "status",
+                "host",
+                "workflowId",
+                "runId",
+                "toolCallId",
+                "tool",
+                "argsHash",
+                "policyVersion",
+                "description",
+                "requestedAt",
+                "expiresAt",
+                "decidedAt",
+                "tokenExpiresAt",
+                "consumedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "runId",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": false
+            },
+            "tool": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string",
+              "enum": [
+                "capability",
+                "invalid_args",
+                "limit",
+                "not_found",
+                "duplicate_running",
+                "upstream",
+                "internal",
+                "conflict",
+                "approval_required",
+                "approval_pending",
+                "approval_rejected",
+                "approval_expired",
+                "approval_revoked",
+                "approval_invalid",
+                "approval_mismatch",
+                "approval_replayed",
+                "approval_in_progress",
+                "approval_interrupted",
+                "approval_unavailable",
+                "policy_denied",
+                "illegal_transition"
+              ]
+            },
+            "retryAfterSec": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ok",
+            "tool",
+            "error",
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "schemaHash": "sha256:ed90c7f5f05bc9a8e057a9d22431de2066e5d79b6d7fed69b9f1d6cf6f8c64a4",
+    "notes": [
+      "The human decision happens only in the independent browser channel (/approvals/*, separate Auth0 web login with fresh authentication, CSRF-protected); the agent's MCP access token is rejected there.",
+      "Fails closed with approval_unavailable when the approval channel is not configured."
+    ]
+  },
+  "runtime": {
+    "mode": "bundled",
+    "mcpProtocol": [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+      "2024-11-05",
+      "2024-10-07"
+    ],
+    "transport": [
+      "streamable_http",
+      "stdio"
+    ]
+  },
+  "dependencies": [],
+  "externalApis": [],
+  "permissions": {
+    "scopes": [
+      "longtail.routing_probe"
+    ],
+    "sideEffects": [
+      "approval_write",
+      "workflow_write",
+      "limiter_event"
+    ],
+    "onChain": "none"
+  },
+  "resources": {
+    "upstreamRequests": "none",
+    "requestBudget": "0",
+    "maxRequestsPerCall": 0,
+    "rateLimit": "counts against 30 read calls per hour per principal (DEFAULT_LIMITS.maxReadCallsPerPrincipal)",
+    "approval": "none"
+  },
+  "cache": {
+    "result": "not_cached",
+    "notes": "Idempotent per toolCallId: the server allocates a new toolCallId per call, so a retry without idempotencyKey opens a new request. Same idempotencyKey (per principal) + same tool and args = same request; a different call with that key = approval_mismatch. Max 5 active requests per principal."
+  },
+  "provenance": {
+    "source": "git:egpivo/longtail-exit-radar",
+    "path": "src/harness/gate.ts",
+    "reviewedBy": "pending Owner review (D32, Shared Agent Harness V1)",
+    "reviewedAt": "2026-12-15"
+  },
+  "compatibility": {
+    "minHost": {
+      "claude-code": ">=2.1.153"
+    },
+    "conflicts": [],
+    "replaces": []
+  }
+}

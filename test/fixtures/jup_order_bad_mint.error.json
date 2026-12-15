@@ -1,0 +1,5 @@
+{
+  "error": "SourceHttpError: jupiter HTTP 400 at https://api.jup.ag/swap/v2/order?inputMint=11111111111111111111111111111111&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=1000",
+  "status": 400,
+  "body": "{\"error\":\"inputMint or outputMint is not a valid token mint: 11111111111111111111111111111111\"}"
+}

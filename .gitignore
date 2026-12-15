@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+cache/
+.DS_Store
+.wrangler/
+.dev.vars*
+routing-runs/
+.longtail/
+
+# Claude Code session files contain single-use approval tokens: never commit (Phase 2 E2E)
+e2e-local/
+*.session.jsonl
+claude-sessions/
+
+# Local agent settings and demo production artifacts
+.claude/
+demo/
+*.mp4
+*.webm

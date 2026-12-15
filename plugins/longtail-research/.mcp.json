@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "longtail": {
+      "type": "http",
+      "url": "https://longtail-exit-radar.proofmeter.workers.dev/mcp",
+      "oauth": {
+        "clientId": "ZjR3NH1gLbp0Czf7VAjZvz80EqL8ViX8",
+        "callbackPort": 8765
+      }
+    }
+  }
+}
