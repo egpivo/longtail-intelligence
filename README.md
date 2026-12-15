@@ -16,7 +16,7 @@ Built for the Superteam × CoinGecko AI Agents track.
 ## What it does
 - **Radar:** discovers candidate tokens from CoinGecko trending and new pools, with liquidity metrics side by side.
 - **Token analysis:** pool concentration (top-1 share, HHI, effective pools), turnover, and an exit-quote ladder by trade size.
-- **Research report:** a fact sheet whose prose is written by MiniMax; every number is checked against the facts.
+- **Research report:** a fact sheet whose prose is written by an LLM API; every number is checked against the facts.
 - **MCP tools for AI agents:** a remote MCP server with Auth0 sign-in, usable from the Claude Code plugin, Claude and ChatGPT. Includes a router leave-one-out experiment and route composition, with a per-user evidence journal.
 
 ## Status
@@ -41,7 +41,7 @@ Requires Node.js ≥ 22.12.
 
 ```bash
 npm ci
-cp .env.example .env   # add COINGECKO_API_KEY; JUPITER_API_KEY and MINIMAX_API_KEY are optional
+cp .env.example .env   # add COINGECKO_API_KEY; the Jupiter and LLM API keys are optional
 npm test
 npm run dev:api        # API on http://127.0.0.1:8787
 npm run dev:web        # UI on http://localhost:5173

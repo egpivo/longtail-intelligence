@@ -49,6 +49,6 @@
     <rect x="470" y="440" width="180" height="64" rx="12" fill="#fff7ed" stroke="#f97316"/>
     <text x="560" y="467" font-weight="600" fill="#7c2d12">Jupiter Swap V2</text><text x="560" y="488" font-size="12" fill="#475569">quotes only, no signing</text>
     <rect x="670" y="440" width="180" height="64" rx="12" fill="#fff7ed" stroke="#f97316"/>
-    <text x="760" y="467" font-weight="600" fill="#7c2d12">MiniMax</text><text x="760" y="488" font-size="12" fill="#475569">report prose</text>
+    <text x="760" y="467" font-weight="600" fill="#7c2d12">LLM API</text><text x="760" y="488" font-size="12" fill="#475569">report prose</text>
   </g>
 </svg>
