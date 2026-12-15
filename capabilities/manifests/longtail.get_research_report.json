@@ -161,7 +161,7 @@
     "notes": "Historical record at its own timestamps; never current market evidence. The UI resource is static HTML bundled in the Worker."
   },
   "provenance": {
-    "source": "git:egpivo/longtail-exit-radar",
+    "source": "git:egpivo/longtail-intelligence",
     "path": "src/mcpApps/reportPayload.ts",
     "reviewedBy": "pending Owner review (proposed in the MCP Apps Phase 1 PR)",
     "reviewedAt": "2026-12-15"

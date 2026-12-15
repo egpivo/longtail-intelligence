@@ -373,7 +373,7 @@
     "notes": "Identical normalized args dedupe within 600 s; with a matching idempotencyKey and otherwise identical args, reuse extends beyond 600 s. A key alone never dedupes different args. traceId is excluded from args and dedupe identity."
   },
   "provenance": {
-    "source": "git:egpivo/longtail-exit-radar",
+    "source": "git:egpivo/longtail-intelligence",
     "path": "src/mcp/provider.ts",
     "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
     "reviewedAt": "2026-12-14"

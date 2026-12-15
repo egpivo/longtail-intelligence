@@ -201,7 +201,7 @@
     "notes": "No dedupe: each call writes a new journal record. CoinGecko source responses are cached in memory for 60 s per isolate (SourceClient); counted calls include cache hits."
   },
   "provenance": {
-    "source": "git:egpivo/longtail-exit-radar",
+    "source": "git:egpivo/longtail-intelligence",
     "path": "src/mcp/provider.ts",
     "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
     "reviewedAt": "2026-12-14"

@@ -167,7 +167,7 @@
     "notes": "Historical record at its own timestamps; never current market evidence."
   },
   "provenance": {
-    "source": "git:egpivo/longtail-exit-radar",
+    "source": "git:egpivo/longtail-intelligence",
     "path": "src/mcp/provider.ts",
     "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
     "reviewedAt": "2026-12-14"

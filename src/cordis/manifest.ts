@@ -61,7 +61,7 @@ export const ManifestSchema = z
       })
       .strict(),
     cache: z.object({ result: z.enum(["not_cached", "dedupe_window", "never_as_current", "idempotent_by_id"]), notes: z.string().max(300) }).strict(),
-    provenance: z.object({ source: z.literal("git:egpivo/longtail-exit-radar"), path: z.string(), reviewedBy: z.string(), reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict(),
+    provenance: z.object({ source: z.literal("git:egpivo/longtail-intelligence"), path: z.string(), reviewedBy: z.string(), reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict(),
     compatibility: z.object({ minHost: z.record(z.string(), z.string()), conflicts: z.array(z.string()).max(8), replaces: z.array(z.string()).max(8) }).strict(),
   })
   .strict();

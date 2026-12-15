@@ -772,7 +772,7 @@
     "notes": "Deterministic: same input, scopes and registry index give the same resolutionId."
   },
   "provenance": {
-    "source": "git:egpivo/longtail-exit-radar",
+    "source": "git:egpivo/longtail-intelligence",
     "path": "src/cordis/resolver.ts",
     "reviewedBy": "Wen-Ting Wang (Owner; ChatGPT-assisted review)",
     "reviewedAt": "2026-12-14"
