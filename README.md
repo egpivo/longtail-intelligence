@@ -6,7 +6,7 @@ Every number carries its source, timestamp and evidence level. What it cannot ev
 
 Built for the Superteam × CoinGecko AI Agents track.
 
-- **Live app:** https://longtail-exit-radar.proofmeter.workers.dev
+- **Live app:** https://longtail-exit-radar.proofmeter.workers.dev (deployed by the Owner from the original private source; see [Deployment](docs/DEPLOYMENT.md) for setting names)
 - **Demo video:** https://www.youtube.com/watch?v=8KPllKr8Cbk
 - **Screenshots:** [docs/screenshots/](docs/screenshots/)
 
@@ -53,7 +53,7 @@ Claude Code plugin:
 /plugin install longtail-research@longtail-intelligence
 ```
 
-To deploy your own copy, replace the Auth0 values in `wrangler.jsonc` with your own (they are public IDs, not secrets) and set API keys with `wrangler secret put`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+To deploy your own copy, replace the Auth0 values in `wrangler.jsonc` with your own (they are public IDs, not secrets) and set secrets with `wrangler secret put`: `COINGECKO_API_KEY`, optionally `JUPITER_API_KEY`, and `LLM_API_KEY` (without it, research reports are facts only). The live instance is deployed from the original private source and may differ from this repository; this release has not been deployed as-is. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Docs
 [Architecture](docs/ARCHITECTURE.md) · [Metrics](docs/METRICS.md) · [MCP](docs/MCP.md) · [Deployment](docs/DEPLOYMENT.md) · [Decisions](docs/DECISIONS.md)

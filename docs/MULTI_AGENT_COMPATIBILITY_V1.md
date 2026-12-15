@@ -1,6 +1,6 @@
 # LongTail Agent Kit: Multi-Agent Compatibility V1
 
-**Status: Draft, pending Owner review (D31).** Nothing in this document is deployed or registered. Production is unchanged: main `60c0804`, Worker version `05e39c63-9ccd-475a-a7cb-9446dcd07769`. All verification below was done on **2026-12-14**.
+**Status as of the v0.9.0 public release (2026-12-15):** Claude Code is supported (production E2E on 2026-12-14). Claude Chat and ChatGPT clients are allowed in the production configuration; Claude Chat connects and lists tools, ChatGPT is not verified. Codex and Grok Build are **not supported** (no approved OAuth client). The rest of this document is the original analysis, done on **2026-12-14**.
 
 **Principle:** one core, multiple agents, shared research memory. Every host uses the same Remote MCP endpoint, capability registry, CORDIS resolver, journal, receipts and traces. A host adapter only connects, authenticates and installs the skill.
 

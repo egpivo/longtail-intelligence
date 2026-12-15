@@ -1,6 +1,6 @@
 # Shared Agent Harness V1 (D32)
 
-Status: **Proposed, pending Owner review. Not deployed.** Server-side approval is implemented and tested in-process. It is **not complete in production** until the Owner creates the Auth0 web application and sets its variables (see [Owner setup](#owner-setup-required-before-the-approval-channel-works)). Until then the deployed server **fails closed**: remote `run_router_loo` is unavailable.
+**Status as of the v0.9.0 public release (2026-12-15):** implemented, tested in-process and deployed with the approval web client configured (`APPROVAL_AUTH0_CLIENT_ID`). A complete gated probe through human approval has **not** been completed end to end. Without its client secret the server **fails closed**: remote `run_router_loo` is unavailable. The rest of this document is the original design record.
 
 ## 1. Scope
 

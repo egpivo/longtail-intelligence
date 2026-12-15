@@ -1,6 +1,6 @@
 # MCP Apps: interactive research report (Phase 1)
 
-Status: **implemented on branch `feat/mcp-apps-research-report`, not deployed, not tested in Claude Chat or ChatGPT.** See the host matrix below for what was actually verified.
+**Status as of the v0.9.0 public release (2026-12-15):** implemented and merged. `get_research_report` is listed by the production `/mcp` endpoint (observed through a claude.ai connector on 2026-12-15). Rendering of the interactive report has **not** been verified in any real host (Claude Chat, ChatGPT or Claude Code); it is verified only in tests and the local reference host. The matrix below is the original verification record.
 
 ## What it does
 
@@ -91,8 +91,8 @@ Dependencies: `@modelcontextprotocol/ext-apps` pinned at **1.7.5**, the latest r
 | Official SDK `Client` → real `/mcp` handler (tests) | n/a | `tools/list` (tool + `_meta.ui.resourceUri`), `resources/list`, `resources/read` (MIME, HTML, CSP meta), `tools/call` (structuredContent + text), user isolation, missing `longtail.read` | **Passed** (`test/mcpApps.test.ts`) |
 | ext-apps `AppBridge` ↔ `App` (in-memory, real `/mcp` behind the bridge) | yes (reference) | `ui/initialize`, tool result → render, `ui/message`, server tool proxy for drill-down | **Passed** (`test/mcpAppUi.test.ts`) |
 | Local reference host in Google Chrome (`npm run app:host`) | yes (reference) | actual `ui://` HTML in a sandboxed (`allow-scripts`) iframe, desktop 1440 px and mobile 390 px, every section, router drill-down, `ui/message` and `ui/update-model-context` received, host without capabilities (buttons disabled, copyable context), light theme; no horizontal page overflow | **Passed** locally; not Claude or ChatGPT |
-| Claude Chat (claude.ai custom connector) | documented by the host; not verified here | not tested | **Blocked:** needs a deployed `/mcp` and an Auth0 client allowed for claude.ai (`AUTH0_ALLOWED_CLIENT_IDS` lists only the Claude Code client). Both are outside this PR (no deploy, no Auth0 change). |
-| ChatGPT (Apps / developer-mode connector) | documented by the host (Apps SDK); not verified here | not tested | **Blocked:** same deployment and OAuth-client prerequisites, plus workspace access to developer mode. |
+| Claude Chat (claude.ai custom connector) | documented by the host; not verified here | not tested | **Not verified.** The claude.ai client is now allowed (`AUTH0_ALLOWED_CLIENT_IDS`), and the connector lists the tools, but report rendering has not been checked. |
+| ChatGPT (Apps / developer-mode connector) | documented by the host (Apps SDK); not verified here | not tested | **Not verified.** The ChatGPT client is allowed in configuration; no connection or rendering has been verified. |
 | Claude Code (remote or stdio) | no | text fallback is part of the tool result; covered by protocol tests only | Not tested live on this branch |
 
 MCP Inspector itself was not run: it is not installed, and installing it needs Owner approval. The SDK client tests exercise the same protocol messages against the real handler.

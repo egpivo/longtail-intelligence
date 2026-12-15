@@ -1,6 +1,6 @@
 # Deployment (Cloudflare Workers)
 
-Status: configuration ready, **not deployed**. Every step marked **Owner** needs Owner authorization.
+**Status as of the v0.9.0 public release (2026-12-15):** deployed. The live instance is https://longtail-exit-radar.proofmeter.workers.dev. It is deployed by the Owner from the original private source, which still names the LLM settings `MINIMAX_*`; this public repository names them `LLM_*` (`LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_RESEARCH_MODEL`). If you deploy this repository, set the secrets under the `LLM_*` names, or `/api/research` falls back to `facts_only`. The steps below are the original deployment record; every step marked **Owner** needs Owner authorization.
 
 ## Architecture
 ```

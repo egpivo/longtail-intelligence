@@ -159,16 +159,22 @@ describe("MCP run_router_loo", () => {
   });
 
   it("rejects a concurrent identical or second probe for the same principal", async () => {
-    const slowCg = { token: async () => { await new Promise((r) => setTimeout(r, 20)); return cgToken.token(); } };
+    // Deterministic ordering: the CoinGecko reference-price call happens only after reserveProbe()
+    // succeeded, so once it is entered, probe `a` holds the principal's slot. Only then is `b` sent.
+    let entered!: () => void;
+    const aHoldsSlot = new Promise<void>((r) => (entered = r));
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const slowCg = { token: async () => { entered(); await gate; return cgToken.token(); } };
     const { provider } = setup({ cg: slowCg });
-    const [a, b] = await Promise.all([provider.call(PROBE, "run_router_loo", probeArgs), provider.call(PROBE, "run_router_loo", { ...probeArgs, seed: 7 })]);
-    // Either call may take the per-principal slot first; exactly one must run and the other be rejected.
-    const ok = [a, b].filter((r) => r.ok);
-    const rejected = [a, b].filter((r) => !r.ok);
-    expect(ok).toHaveLength(1);
-    expect(rejected).toHaveLength(1);
-    expect(rejected[0]).toMatchObject({ ok: false, code: "limit" });
-    expect((rejected[0] as { error: string }).error).toMatch(/already running/);
+    const pa = provider.call(PROBE, "run_router_loo", probeArgs);
+    await aHoldsSlot;
+    const b = await provider.call(PROBE, "run_router_loo", { ...probeArgs, seed: 7 });
+    release();
+    const a = await pa;
+    expect(a.ok).toBe(true);
+    expect(b).toMatchObject({ ok: false, code: "limit" });
+    expect((b as { error: string }).error).toMatch(/already running/);
   });
 
   it("budget exhaustion: per-probe cap, per-principal window and global cap", async () => {
