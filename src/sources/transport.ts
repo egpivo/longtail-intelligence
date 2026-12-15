@@ -78,7 +78,7 @@ export async function transportRequest<T = unknown>(
 
   const headers: Record<string, string> = { accept: "application/json" };
   if (credential) {
-    if (source !== "coingecko" && source !== "jupiter" && source !== "minimax") {
+    if (source !== "coingecko" && source !== "jupiter" && source !== "llm") {
       throw new Error(`${source}: no credential policy`);
     }
     headers[CREDENTIAL_HEADER[source]] = CREDENTIAL_PREFIX[source] + credential;

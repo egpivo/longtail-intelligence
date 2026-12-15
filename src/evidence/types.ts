@@ -6,7 +6,7 @@
  * (Provenance envelope, ClaimStatus). Both MIT, (c) 2026 Joseph (Wen-Ting) Wang.
  */
 
-export type SourceId = "coingecko" | "geckoterminal" | "jupiter" | "solana_rpc" | "minimax";
+export type SourceId = "coingecko" | "geckoterminal" | "jupiter" | "solana_rpc" | "llm";
 
 /** How a value was obtained. Ordered strongest -> weakest. */
 export type EvidenceLevel =

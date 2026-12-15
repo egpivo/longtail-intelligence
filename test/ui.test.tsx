@@ -163,11 +163,11 @@ describe("Research page", () => {
   });
 
   it("shows a research API failure without retrying (9)", async () => {
-    mockApi(() => ({ status: 502, body: { error: "MiniMax unavailable" } }));
+    mockApi(() => ({ status: 502, body: { error: "LLM unavailable" } }));
     go(`/token/${BONK}/research`);
     render(<App />);
     fireEvent.click(await screen.findByText("Generate research report"));
-    expect(await screen.findByText(/MiniMax unavailable/)).toBeTruthy();
+    expect(await screen.findByText(/LLM unavailable/)).toBeTruthy();
     await act(async () => {
       await new Promise((r) => setTimeout(r, 30));
     });

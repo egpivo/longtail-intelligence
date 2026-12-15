@@ -120,8 +120,8 @@ function goodAnswer(messages: ChatMessage[]): string {
 
 /* ================= tests ================= */
 
-describe("research workflow (mocked CoinGecko + MiniMax)", () => {
-  it("runs Radar → selection → Token Detail → MiniMax → validated report, without Jupiter or RPC", async () => {
+describe("research workflow (mocked CoinGecko + LLM)", () => {
+  it("runs Radar → selection → Token Detail → LLM → validated report, without Jupiter or RPC", async () => {
     const { cg, calls } = cgSetup();
     const { llm, seen } = fakeLlm((m) => goodAnswer(m));
     const r = await runResearch({ kind: "criteria", criteria: { minTvlUsd: 50_000 } }, { cg, llm });
@@ -209,7 +209,7 @@ describe("research workflow (mocked CoinGecko + MiniMax)", () => {
     expect(r.status).toBe("complete");
   });
 
-  it("returns facts_only on MiniMax API failure, without retrying, and never leaks the key", async () => {
+  it("returns facts_only on LLM API failure, without retrying, and never leaks the key", async () => {
     const { cg } = cgSetup();
     const calls: string[] = [];
     const llm = new LlmClient({

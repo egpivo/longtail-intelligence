@@ -50,7 +50,7 @@ export function redactSecret(text: string, secret: string): string {
   return secret ? text.split(secret).join("<redacted>") : text;
 }
 
-/** MiniMax over its OpenAI-compatible /chat/completions, through the secure transport. */
+/** LLM API over its OpenAI-compatible /chat/completions, through the secure transport. */
 export class LlmClient implements LlmChatClient {
   readonly #key: string;
   readonly #base: string;
@@ -61,7 +61,7 @@ export class LlmClient implements LlmChatClient {
   constructor(opts: { apiKey: string; baseUrl?: string | undefined; model?: string | undefined; fetchImpl?: FetchLike; timeoutMs?: number }) {
     if (!opts.apiKey) throw new Error("LLM_API_KEY is not configured");
     this.#key = opts.apiKey;
-    this.#base = resolveBaseUrl("minimax", opts.baseUrl, LLM_DEFAULT_BASE);
+    this.#base = resolveBaseUrl("llm", opts.baseUrl, LLM_DEFAULT_BASE);
     this.model = opts.model || LLM_DEFAULT_MODEL;
     this.#fetch = opts.fetchImpl;
     this.#timeoutMs = opts.timeoutMs ?? 90_000;
@@ -75,17 +75,17 @@ export class LlmClient implements LlmChatClient {
     }
     const res = await transportRequest<any>(
       { method: "POST", url: `${this.#base}/chat/completions`, body },
-      { source: "minimax", credential: this.#key, timeoutMs: this.#timeoutMs, ...(this.#fetch ? { fetchImpl: this.#fetch } : {}) },
+      { source: "llm", credential: this.#key, timeoutMs: this.#timeoutMs, ...(this.#fetch ? { fetchImpl: this.#fetch } : {}) },
     );
     const b = res.body;
-    // MiniMax can return HTTP 200 with a business error in base_resp.
+    // The provider can return HTTP 200 with a business error in base_resp.
     if (b?.base_resp && b.base_resp.status_code !== 0) {
       // Redact the key BEFORE truncating, so a cut can never leave a key fragment.
       const detail = redactSecret(String(b.base_resp.status_msg ?? ""), this.#key).slice(0, 200);
-      throw new Error(`minimax error ${Number(b.base_resp.status_code)}: ${detail}`);
+      throw new Error(`llm error ${Number(b.base_resp.status_code)}: ${detail}`);
     }
     const choice = b?.choices?.[0];
-    if (!choice?.message) throw new Error("minimax: response has no choices[0].message");
+    if (!choice?.message) throw new Error("llm: response has no choices[0].message");
     const msg = choice.message;
     const toolCalls: ToolCall[] = Array.isArray(msg.tool_calls) ? msg.tool_calls : [];
     return {

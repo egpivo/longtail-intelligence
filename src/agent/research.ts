@@ -10,7 +10,7 @@ import { selectByMint, selectFromRadar, type Selection, type SelectionInput } fr
 /**
  * G2.2 Research Agent: deterministic retrieval and arithmetic, LLM synthesis only.
  *
- *   Radar → selection → Token Detail (liquidity-only) → fact sheet → MiniMax → validated report
+ *   Radar → selection → Token Detail (liquidity-only) → fact sheet → LLM → validated report
  *
  * Read-only. No Jupiter quotes, no RPC, no wallet, no transactions, no score.
  */
@@ -20,7 +20,7 @@ export const MAX_LLM_ATTEMPTS = 2;
 export const LLM_MAX_TOKENS = 8000;
 /**
  * Default research model. Measured 2026-12-12 on this prompt with a 4000-token budget:
- * MiniMax-M2.7 finished (stop, ~2.6k tokens, ~24 s); M4 and M3.1-Flash returned no content
+ * The research model finished (stop, ~2.6k tokens, ~24 s); M4 and M3.1-Flash returned no content
  * (length); M3 needed > 8000 tokens. Override with LLM_RESEARCH_MODEL.
  */
 export const DEFAULT_RESEARCH_MODEL = "MiniMax-M2.7";

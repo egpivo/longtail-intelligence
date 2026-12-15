@@ -1,6 +1,6 @@
 /**
  * Execution evidence sheet (proposal stage, D25): turns Tool A/B results into
- * facts the existing validator (validateModelReport) can check, so MiniMax could
+ * facts the existing validator (validateModelReport) can check, so the LLM could
  * only interpret deterministic tool output. Not wired to any endpoint yet.
  *
  * Every fact carries the endpoints and fetch time of the records it rests on

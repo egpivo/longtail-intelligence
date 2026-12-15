@@ -60,7 +60,7 @@ export function ResearchPage({ mint }: { mint: string }) {
       {state.kind !== "done" && (
         <div className="gen-panel">
           <p>
-            Generates an evidence-checked research summary: CoinGecko pool data is turned into a numbered fact sheet, MiniMax writes the interpretation, and every number it writes is validated against the facts. No exit quotes, no
+            Generates an evidence-checked research summary: CoinGecko pool data is turned into a numbered fact sheet, an LLM writes the interpretation, and every number it writes is validated against the facts. No exit quotes, no
             RPC, no recommendations.
           </p>
           <p className="muted small">One research run, with up to two LLM calls if the initial output fails validation (typically 20–60 s). Nothing is generated until you press the button.</p>

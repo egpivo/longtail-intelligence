@@ -1,6 +1,6 @@
 /**
- * MiniMax capability probe (G2 gate). Never prints the key.
- * Usage: npm run probe:llm [-- MiniMax-M3,MiniMax-M4]
+ * LLM API capability probe (G2 gate). Never prints the key.
+ * Usage: npm run probe:llm [-- model1,model2]
  */
 import { LlmClient, type ChatMessage, type ToolDef } from "../src/agent/llm.ts";
 

@@ -55,7 +55,7 @@ describe("LlmClient", () => {
       const { fetchImpl } = rec(200, { base_resp: { status_code: 2049, status_msg } });
       const e: Error = await new LlmClient({ apiKey: KEY, fetchImpl }).chat({ messages: [] }).catch((x) => x);
       expect(e).toBeInstanceOf(Error);
-      expect(e.message).toMatch(/minimax error 2049/);
+      expect(e.message).toMatch(/llm error 2049/);
       expect(e.message).not.toContain(KEY);
       expect(e.message).not.toContain(KEY.slice(0, 10));
       expect(String(e.stack)).not.toContain(KEY);
